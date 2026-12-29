@@ -1,0 +1,73 @@
+{
+  "format": "series-tracker",
+  "version": 3,
+  "exportedAt": "2026-12-01T10:00:00.000Z",
+  "series": [
+    {
+      "title": "Control v3",
+      "personalStatus": "caughtUp",
+      "productionStatus": "renewed",
+      "season": 2,
+      "episode": 8,
+      "notes": "Control",
+      "services": [
+        {
+          "provider": "netflix",
+          "customName": "",
+          "use": "available",
+          "allSeasons": true,
+          "seasonFrom": null,
+          "seasonTo": null
+        }
+      ],
+      "premiere": {
+        "status": "confirmed",
+        "date": "2027-03-12"
+      }
+    },
+    {
+      "title": "Control ambiguo",
+      "personalStatus": "caughtUp",
+      "productionStatus": "upcoming",
+      "season": 2,
+      "episode": 8,
+      "notes": "Control",
+      "services": [
+        {
+          "provider": "netflix",
+          "customName": "",
+          "use": "available",
+          "allSeasons": true,
+          "seasonFrom": null,
+          "seasonTo": null
+        }
+      ],
+      "premiere": {
+        "status": "confirmed",
+        "date": "2027-03-12"
+      }
+    },
+    {
+      "title": "Control pendiente",
+      "personalStatus": "caughtUp",
+      "productionStatus": "renewed",
+      "season": 2,
+      "episode": 8,
+      "notes": "Control",
+      "services": [
+        {
+          "provider": "netflix",
+          "customName": "",
+          "use": "available",
+          "allSeasons": true,
+          "seasonFrom": null,
+          "seasonTo": null
+        }
+      ],
+      "premiere": {
+        "status": "pending",
+        "date": null
+      }
+    }
+  ]
+}

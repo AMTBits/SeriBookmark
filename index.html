@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <!-- initial-theme -->
+    <script>
+      // Start before first paint and keep the deployment subdirectory, if any.
+      try {
+        const startPage = localStorage.getItem('seribookmark.startPage');
+        // Keep Back and Forward consistent when the browser rebuilds the page instead of restoring it.
+        const fromHistory = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+        const query = new URLSearchParams(location.search);
+        const showOverview = query.has('overview') || query.has('presentacion');
+        if (!document.documentElement.dataset.locale && !showOverview && !fromHistory && (startPage === 'library' ||
+            (startPage !== 'overview' && localStorage.getItem('seribookmark.libraryUsed') === '1'))) {
+          location.replace('./app/');
+        }
+      } catch { /* Keep the presentation available when storage is blocked. */ }
+
+      // Reveal the static page even if the landing module fails to load.
+      document.documentElement.classList.add('loading-language');
+      document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('loading-language'));
+    </script>
+    <link rel="icon" href="/app/seribookmark.svg?v=play" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/landing/styles.css" />
+    <title>{{pageTitle}}</title>
+    <meta name="description" content="{{metaDescription}}" />
+  </head>
+  <body>
+    <a class="skip" href="#content">{{skip}}</a>
+    <header>
+      <div class="wrap">
+        <a class="logo" href="#top"><img src="/app/seribookmark.svg" width="37" height="37" alt="">SeriBookmark</a>
+        <nav id="sections" aria-label="{{sections}}">
+          <a href="#features">{{navFeatures}}</a>
+          <a href="#how-it-works">{{navSteps}}</a>
+          <a href="#your-data">{{navData}}</a>
+          <a href="#installation">{{navInstall}}</a>
+        </nav>
+        <div class="tools">
+          <button class="preferences-toggle" aria-expanded="false" aria-label="{{preferences}}" aria-controls="preferences-panel"><svg aria-hidden="true" class="icon gear" viewBox="0 0 24 24"><path d="M10 2h4l.6 2.5 2 .9 2.3-1.3 2.1 3.5-2 1.8v4.8l2 1.8-2.1 3.5-2.3-1.1-2 .9L14 22h-4l-.6-2.7-2-.9-2.3 1.1L3 16l2-1.8V9.4L3 7.6l2.1-3.5 2.3 1.3 2-.9ZM15.2 12a3.2 3.2 0 1 1-6.4 0 3.2 3.2 0 0 1 6.4 0"/></svg><span>{{preferences}}</span><svg aria-hidden="true" class="icon down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+          <a class="small" href="./app/">{{openShort}}<span class="suffix"> {{openSuffix}}</span></a>
+          <button id="menu" aria-label="{{menu}}" aria-expanded="false" aria-controls="sections"><svg aria-hidden="true" class="icon menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        </div>
+      </div>
+    </header>
+    <aside id="language-notice" hidden>
+      <div class="wrap">
+        <div>{{suggestion}} <a href="../">{{switchLanguage}}</a></div>
+        <button type="button" aria-label="{{dismiss}}">×</button>
+      </div>
+    </aside>
+    <main id="content">
+
+      <section class="hero" id="overview">
+        <div class="wrap">
+          <div class="copy">
+            <h1>{{headline}}<br>{{introLine}} <em>{{highlight}}</em></h1>
+            <p>{{description}}</p>
+            <div class="actions">
+              <a class="cta" href="./app/">{{open}} <svg aria-hidden="true" class="icon go" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+              <a href="#how-it-works">{{seeSteps}} <svg aria-hidden="true" class="icon more" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+            </div>
+            <div class="checks"><span><svg aria-hidden="true" class="icon ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>{{noAccount}}</span><span><svg aria-hidden="true" class="icon ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>{{noAds}}</span><span><svg aria-hidden="true" class="icon ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>{{localCheck}}</span>
+            </div>
+          </div>
+          <div class="devices">
+            <div class="deco"></div>
+            <div class="pc">
+              <img data-capture="library" loading="lazy" src="/images/en/library-light.png" width="1620" height="1026" alt="">
+            </div>
+            <div class="mobile">
+              <img data-capture="phone" loading="lazy" src="/images/en/phone-light.png" width="585" height="1223" alt="">
+            </div>
+          </div>
+        </div>
+        <div class="track" aria-hidden="true"></div>
+      </section>
+
+      <section class="features" id="features">
+        <div class="wrap">
+          <div class="heading">
+            <h2>{{features}}</h2>
+            <p>{{featuresLead}}</p>
+          </div>
+          <div class="grid">
+            <article><svg aria-hidden="true" class="icon fichas" viewBox="0 0 24 24"><path d="M6 6V5q0-2 2-2h12q2 0 2 2v8q0 2-2 2h-1M4 8h11q2 0 2 2v9q0 2-2 2H4q-2 0-2-2v-9q0-2 2-2ZM5.8 12.5h7.4M5.8 16.4h4.4"/></svg>
+              <div>
+                <h3>{{organize}}</h3>
+                <p>{{organizeBody}}</p>
+              </div>
+            </article>
+            <article><svg aria-hidden="true" class="icon mark" viewBox="0 0 24 24"><path d="M5 5q0-2 2-2h10q2 0 2 2v16l-7-5-7 5Z"/></svg>
+              <div>
+                <h3>{{remember}}</h3>
+                <p>{{rememberBody}}</p>
+              </div>
+            </article>
+            <article><svg aria-hidden="true" class="icon tv" viewBox="0 0 24 24"><path d="M4 4h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM8 21h8M12 17v4"/></svg>
+              <div>
+                <h3>{{where}}</h3>
+                <p>{{whereBody}}</p>
+              </div>
+            </article>
+            <article><svg aria-hidden="true" class="icon cal" viewBox="0 0 24 24"><path d="M3 6q0-2 2-2h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2ZM7 2v5M17 2v5M3 10h18m-13 5 2 2 5-4"/></svg>
+              <div>
+                <h3>{{dates}}</h3>
+                <p>{{datesBody}}</p>
+              </div>
+            </article>
+            <article><svg aria-hidden="true" class="icon note" viewBox="0 0 24 24"><path d="M5 3h14q1 0 1 1v11l-6 6H5q-1 0-1-1V4Z M14 21v-6h6M8 8h8M8 12h5"/></svg>
+              <div>
+                <h3>{{notes}}</h3>
+                <p>{{notesBody}}</p>
+              </div>
+            </article>
+            <article><svg aria-hidden="true" class="icon world" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2C6 6 6 18 12 22 18 18 18 6 12 2"/></svg>
+              <div>
+                <h3>{{wiki}}</h3>
+                <p>{{wikiBody}}</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="steps" id="how-it-works">
+        <div class="wrap">
+          <div class="heading">
+            <h2>{{steps}}</h2>
+            <p>{{stepsLead}}</p>
+          </div>
+          <div class="grid">
+            <article>
+              <div class="crop ex0">
+                <img data-capture="add" loading="lazy" src="/images/en/add-light.png" width="585" height="1223" alt="">
+              </div>
+              <h3><span class="num">01.</span> {{add}}</h3>
+              <p>{{addBody}}</p>
+            </article>
+            <article>
+              <div class="crop ex1">
+                <img data-capture="progress" loading="lazy" src="/images/en/progress-light.png" width="585" height="1223" alt="">
+              </div>
+              <h3><span class="num">02.</span> {{progress}}</h3>
+              <p>{{progressBody}}</p>
+            </article>
+            <article>
+              <div class="crop ex2">
+                <img data-capture="list" loading="lazy" src="/images/en/list-light.png" width="585" height="1223" alt="">
+              </div>
+              <h3><span class="num">03.</span> {{resume}}</h3>
+              <p>{{resumeBody}}</p>
+            </article>
+          </div>
+          <div class="noteBlock">
+            <h3>{{storage}}</h3>
+            <p>{{storageBody}}</p>
+            <p>{{storageExport}}</p>
+            <a class="link" href="#your-data"><b>{{storageLink}}</b></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="data" id="your-data">
+        <div class="wrap">
+          <div class="heading">
+            <h2>{{data}}</h2>
+            <p>{{dataLead}}</p>
+          </div>
+          <div class="two local">
+            <div class="art"><svg aria-hidden="true" class="database" viewBox="0 0 480 300"><rect x="45" y="25" width="390" height="242" rx="14" fill="var(--base)" stroke="currentColor" stroke-width="4"/><path d="M17 261H463L445 277H35Z" fill="var(--base)" stroke="currentColor" stroke-width="4"/><rect x="89" y="52" width="302" height="185" rx="9" stroke="currentColor" stroke-width="3" fill="var(--wash)"/><path stroke="currentColor" stroke-width="2" d="M89 83H391"/><g fill="currentColor"><circle cx="105" cy="68" r="3"/><circle cx="116" cy="68" r="3"/><circle cx="127" cy="68" r="3"/></g><g stroke="var(--base)" stroke-width="3" fill="currentColor"><path d="M187 124v67a53 18 0 0 0 106 0v-67Z"/><ellipse cx="240" cy="124" rx="53" ry="18"/><path d="M187 146a53 18 0 0 0 106 0M187 168a53 18 0 0 0 106 0"/></g><circle cx="292" cy="188" r="25" fill="var(--ink)" stroke="var(--base)" stroke-width="4"/><path d="M281 188l7 7 15-15" fill="none" stroke="var(--base)" stroke-width="4"/></svg>
+            </div>
+            <div>
+              <h3>{{saved}}</h3>
+              <p>{{savedBody}}</p>
+              <p>{{savedLocal}}</p>
+              <div class="facts"><span><svg aria-hidden="true" class="icon user" viewBox="0 0 24 24"><path d="M3 3l18 18M6 15q-3 1-3 6m5-7h4M9 5a4 4 0 0 1 7 4M2 21h14"/></svg>{{noUsers}}</span><span><svg aria-hidden="true" class="icon cloud" viewBox="0 0 24 24"><path d="M2 2l20 20M6 8a6 6 0 0 0 0 11h12M9 5a7 7 0 0 1 11 6q4 2 1 6"/></svg>{{noCloud}}</span><span><svg aria-hidden="true" class="icon db" viewBox="0 0 24 24"><path d="M3 6a9 4 0 1 0 18 0 9 4 0 1 0-18 0v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0"/></svg>{{local}}</span>
+              </div>
+            </div>
+          </div>
+          <div class="transfer" id="transfer">
+            <h3>{{transfer}}</h3>
+            <p>{{transferQuestion}}</p>
+            <p>{{transferBody}}</p>
+          </div>
+          <div class="grid diagram">
+            <article>
+              <div class="pic"><svg aria-hidden="true" class="icon phone" viewBox="0 0 24 24"><path d="M6 4q0-2 2-2h8q2 0 2 2v16q0 2-2 2H8q-2 0-2-2ZM11 19h2"/></svg><b>Android</b>
+              </div>
+              <div>
+                <h3><span class="num">01.</span> {{export}}</h3>
+                <p>{{exportBody}}</p>
+              </div>
+            </article>
+            <article>
+              <div class="pic"><svg aria-hidden="true" class="icon file" viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5ZM14 2v6h6M10 11q-2 0-2 2v1l-1 1 1 1v1q0 2 2 2M15 11q2 0 2 2v1l1 1-1 1v1q0 2-2 2"/></svg><b>JSON</b>
+              </div>
+              <div>
+                <h3><span class="num">02.</span> {{move}}</h3>
+                <p>{{moveBody}}</p>
+              </div>
+            </article>
+            <article>
+              <div class="pic"><svg aria-hidden="true" class="icon laptop" viewBox="0 0 24 24"><path d="M4 17V5h16v12M1 17h22l-2 3H3Z"/></svg><b>{{computer}}</b>
+              </div>
+              <div>
+                <h3><span class="num">03.</span> {{import}}</h3>
+                <p>{{importBody}}</p>
+              </div>
+            </article>
+          </div>
+          <div class="details">
+            <p><b>{{independent}}</b> {{syncWarning}}</p>
+            <p>{{existing}} <b>{{importAction}}</b> {{importResult}} <b>{{restoreAction}}</b> {{restoreResult}}</p>
+            <a class="link" href="./app/information.html#help-5.3" aria-haspopup="dialog"><b>{{compare}}</b></a>
+          </div>
+          <aside><svg aria-hidden="true" class="icon shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6"/></svg>
+            <div>
+              <h3>{{backup}}</h3>
+              <p>{{backupBody}}</p>
+              <p>{{backupRisk}}</p>
+              <a class="link" href="./app/information.html#help-5" aria-haspopup="dialog"><b>{{backupLink}}</b></a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="install" id="installation">
+        <div class="wrap">
+          <div class="heading">
+            <h2>{{install}}</h2>
+            <p>{{installLead}}</p>
+          </div>
+          <div class="two">
+            <article>
+              <div class="window">
+                <div class="bar"><i></i><i></i><i></i><span>seribookmark.com/app/</span>
+                </div>
+                <img data-capture="library" loading="lazy" src="/images/en/library-light.png" width="1620" height="1026" alt="">
+              </div>
+              <h3>{{browser}}</h3>
+              <p>{{browserBody}}</p>
+              <a class="link" href="./app/"><b>{{openLink}}</b></a>
+            </article>
+            <article>
+              <div class="window">
+                <div class="bar"><i></i><i></i><i></i><span>SeriBookmark</span>
+                </div>
+                <img data-capture="library" data-fixed-theme="dark" loading="lazy" src="/images/en/library-dark.png" width="1620" height="1026" alt="">
+                <img class="appicon" src="/app/seribookmark.svg" width="37" height="37" alt="">
+              </div>
+              <h3>{{standalone}}</h3>
+              <p>{{standaloneBody}}</p>
+              <a class="link" href="./app/information.html#help-6.2" aria-haspopup="dialog"><b>{{androidLink}}</b></a>
+              <a class="link" href="./app/information.html#help-6.3" aria-haspopup="dialog"><b>{{desktopLink}}</b></a>
+            </article>
+          </div>
+          <div class="faq">
+            <h3>{{sync}}</h3>
+            <p>{{syncBody}}</p>
+            <p>{{syncExample}}</p>
+            <a class="link" href="#transfer"><b>{{moveLink}}</b></a>
+          </div>
+          <div class="faq">
+            <h3>{{connection}}</h3>
+            <p>{{connectionBody}}</p>
+            <p>{{connectionLocal}}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing" id="start">
+        <div class="track" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="heading">
+            <h2>{{closing}}</h2>
+            <p>{{closingLead}}</p>
+          </div>
+          <a class="cta" href="./app/">{{open}} <svg aria-hidden="true" class="icon go" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          <p>{{closingBenefits}}</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <a class="logo" href="#top"><img src="/app/seribookmark.svg" width="37" height="37" alt="">SeriBookmark</a>
+            <p>{{projectBy}} <a rel="noreferrer" href="https://github.com/AMTBits"><b>AMTBits</b></a>.</p>
+          </div>
+          <div><b>{{information}}</b>
+            <a href="./app/information.html#help" aria-haspopup="dialog">{{help}}</a>
+            <a href="./app/information.html#about" aria-haspopup="dialog">{{about}}</a>
+            <a href="./app/information.html#privacy" aria-haspopup="dialog">{{privacy}}</a>
+          </div>
+          <div><b>{{project}}</b>
+            <a rel="noreferrer" href="https://github.com/AMTBits/SeriBookmark">{{source}}</a>
+            <a rel="noreferrer" href="https://github.com/AMTBits/SeriBookmark/issues">{{report}}</a>
+            <a href="./app/information.html#licenses" aria-haspopup="dialog">{{credits}}</a>
+          </div>
+        </div>
+        <div class="end"><span>© 2026 AMTBits</span><span>{{version}}</span>
+          <a href="#top">{{top}}</a>
+        </div>
+      </div>
+    </footer>
+    <!-- information-dialog -->
+    <script type="module" src="/src/landing/main.js"></script>
+  </body>
+</html>

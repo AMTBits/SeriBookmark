@@ -1,0 +1,30 @@
+# Dependencies and builds
+node_modules/
+dist/
+.vite/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+
+# Test output and diagnostics
+coverage/
+playwright-report/
+test-results/
+tests/e2e/**/*.png
+*.log
+
+# Local backups
+seribookmark-*.json
+serifolio-*.json
+*.bundle
+
+# System and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

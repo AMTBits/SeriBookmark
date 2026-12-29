@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Keep track of your series, streaming services and watched episodes in your personal SeriBookmark library." data-i18n-content="description" />
+    <meta name="theme-color" content="#282828" />
+    <!-- initial-theme -->
+    <link rel="manifest" href="/app/manifest.en.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/app/seribookmark.svg?v=play" />
+    <link rel="apple-touch-icon" href="/app/seribookmark-play-192.png" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <title>SeriBookmark</title>
+  </head>
+  <body>
+    <div class="app-window">
+      <header class="app-bar">
+        <a class="brand" href="#">
+          <!-- brand -->
+        </a>
+        <a class="btn primary" id="add-series" href="#new" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>
+          <span data-i18n="add">Add series</span>
+        </a>
+      </header>
+      <main id="app">
+        <div class="startup" id="startup">
+          <h1 data-i18n="loading">Opening your library</h1>
+          <p data-i18n="slow">If your library takes a while to appear, check your connection and reload the page.</p>
+          <noscript><p>SeriBookmark needs JavaScript to open and save your series. Enable it for this site and reload the page.</p><p lang="es">SeriBookmark necesita JavaScript para abrir y guardar tus series. Actívalo para este sitio y recarga la página.</p></noscript>
+          <p data-i18n="helpBelow">See the bottom of this page for help and information about your data.</p>
+        </div>
+        <div id="persistent-notices">
+          <p class="status" id="connection-error" role="alert" hidden></p>
+        </div>
+        <p class="status" id="announcement" role="status" tabindex="-1" hidden></p>
+        <button class="btn" id="return-backups" type="button" data-i18n="backToBackups" hidden>Back to JSON backups</button>
+        <section id="library" aria-labelledby="library-heading" hidden>
+          <div id="empty-library" hidden>
+            <svg class="welcome-art" viewBox="0 0 320 188" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+              <defs>
+                <clipPath id="welcome-frame"><rect x="95" y="32" width="130" height="100" rx="6"/></clipPath>
+                <path id="welcome-pine" d="M0 0l-5 12h2l-5 10h3l-5 10h20l-5-10h3L3 12h2Z"/>
+                <path id="welcome-glint" d="M0-9Q1-1 8 0Q1 1 0 9Q-1 1-8 0Q-1-1 0-9Z"/>
+              </defs>
+              <ellipse cx="160" cy="174" rx="123" ry="6" fill="var(--halo)"/>
+              <g fill="var(--edge)">
+                <use href="#welcome-glint" transform="translate(61 29)"/>
+                <use href="#welcome-glint" transform="translate(277 27) scale(.8)"/>
+                <use href="#welcome-glint" transform="translate(17 114) scale(.65)"/>
+                <circle cx="33" cy="41" r="2.5"/><circle cx="297" cy="107" r="2.6"/><circle cx="256" cy="13" r="2"/>
+              </g>
+              <!-- A city at night and an orbital scene flank the mountain series. -->
+              <g transform="rotate(-13 97 108)">
+                <rect x="36" y="47" width="113" height="117" rx="10" fill="var(--paper)" stroke="var(--edge)" stroke-width="3"/>
+                <rect x="45" y="56" width="95" height="78" rx="4" fill="var(--ridge)"/>
+                <circle cx="66" cy="76" r="9" fill="var(--star)"/>
+                <path d="M45 115h7V99h12v10h6V91h9V80h13v54H45Z" fill="var(--near)"/>
+                <path d="M45 122h13v-9h16v-10h15v31H49q-4 0-4-4Z" fill="var(--night)"/>
+                <path d="M56 104h3m-3 5h3m15-13h2m-2 5h2m-14 17h2m4 0h2m-8 5h2" stroke="var(--star)" stroke-width="2"/>
+                <path d="M48 147h57" stroke="var(--edge)" stroke-width="4"/>
+              </g>
+              <g transform="rotate(13 223 108)">
+                <rect x="171" y="47" width="113" height="117" rx="10" fill="var(--paper)" stroke="var(--edge)" stroke-width="3"/>
+                <rect x="180" y="56" width="95" height="78" rx="4" fill="var(--night)"/>
+                <circle cx="247" cy="95" r="15" fill="var(--haze)"/>
+                <path d="M259 86c12-2 14 2 3 8s-25 11-35 11" stroke="var(--star)" stroke-width="2.5"/>
+                <g fill="var(--star)"><circle cx="264" cy="69" r="2"/><circle cx="243" cy="119" r="1.7"/><use href="#welcome-glint" transform="translate(262 114) scale(.62)"/><use href="#welcome-glint" transform="translate(236 71) scale(.6)"/></g>
+                <path d="M209 147h51" stroke="var(--edge)" stroke-width="4"/>
+              </g>
+              <rect x="83" y="20" width="154" height="150" rx="13" stroke="var(--edge)" stroke-width="3.5" fill="var(--paper)"/>
+              <g clip-path="url(#welcome-frame)">
+                <path fill="var(--sky)" d="M95 32h130v100H95z"/>
+                <circle cx="137" cy="60" r="15" fill="var(--star)"/>
+                <path d="M95 92l26-17 19 14 32-35 53 43v35H95Z" fill="var(--haze)"/>
+                <path d="M95 110l24-17 13 4 41-40 29 29 23-10v56H95Z" fill="var(--ridge)"/>
+                <path d="M149 81l24-24 19 19-16-7-5 7-5-3Z" fill="var(--star)"/>
+                <path d="M95 92q33-1 68 18 37-21 62-18v40H95Z" fill="var(--near)"/>
+                <path d="M95 108q38-2 76 16l54-20v28H95Z" fill="var(--night)"/>
+                <g fill="var(--night)"><use href="#welcome-pine" transform="translate(108 76) scale(1.26)"/><use href="#welcome-pine" transform="translate(125 90) scale(.86)"/><use href="#welcome-pine" transform="translate(208 79) scale(1.4)"/><use href="#welcome-pine" transform="translate(190 96) scale(.8)"/></g>
+              </g>
+              <path d="M185 20h34v56l-17-10-17 10Z" fill="var(--badge)" stroke="var(--paper)" stroke-width="2.5"/>
+              <path d="M197 36v17l14-8.5Z" fill="var(--cutout)"/>
+              <path d="M100 151h120" stroke="var(--halo)" stroke-width="5"/>
+              <path d="M100 151h53" stroke="var(--edge)" stroke-width="5"/>
+              <circle cx="153" cy="151" r="5.5" fill="var(--edge)"/>
+            </svg>
+            <p class="welcome-lead" data-i18n="welcomeLead">Start by adding your first series.<span data-i18n="welcomeTitleHint">All you need is the title.</span></p>
+            <div class="welcome-actions">
+              <button class="btn" type="button" id="welcome-import">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+                <span data-i18n="importSeries">Import series</span>
+              </button>
+            </div>
+            <p class="welcome-hint" data-i18n="welcomeBackup">Already have a backup of your library?<span data-i18n="welcomeImportHint">You can import it from a JSON file.</span></p>
+          </div>
+          <div class="library-layout">
+            <aside class="sidebar" aria-label="Library views" data-i18n-aria-label="libraryViews">
+              <p class="sidebar-label" data-i18n="personal">Watch status</p>
+              <div id="quick-filters"></div>
+              <p class="sidebar-label" data-i18n="formatLabel">Format</p>
+              <label class="format-check">
+                <input type="checkbox" id="miniseries-quick" />
+                <span data-i18n="onlyMiniseries">Miniseries only</span>
+              </label>
+              <p class="sidebar-label" data-i18n="production">Production</p>
+              <div id="desktop-filters"></div>
+              <p class="sidebar-label" data-i18n="where">Where to watch</p>
+              <button class="btn side-picker" id="desktop-platforms" type="button" aria-haspopup="dialog" data-i18n="allPlatforms">All platforms</button>
+              <div id="desktop-backups"></div>
+            </aside>
+            <div class="app-main">
+              <h1 id="library-heading" tabindex="-1">Biblioteca</h1>
+              <div class="toolbar">
+                <div class="library-search">
+                  <label for="search" data-i18n="search">Search series</label>
+                  <input class="control" id="search" type="search" aria-describedby="search-hint" />
+                  <span id="search-hint" data-i18n="query">Title, notes or platform</span>
+                </div>
+                <div class="mobile-tools" id="mobile-tools">
+                  <button class="btn side-picker" id="open-filters" type="button" aria-haspopup="dialog" data-i18n="filters">Filters</button>
+                  <details id="backup-menu">
+                    <summary class="btn side-picker" id="backup-toggle" data-i18n="backups">JSON backups</summary>
+                    <div class="backup-actions">
+                      <button class="btn" id="export-backup" type="button" data-i18n="exportJson">Export JSON</button>
+                      <button class="btn" id="import-backup" type="button" data-i18n="importSeries">Import series</button>
+                      <button class="btn danger" id="restore-backup" type="button" data-i18n="restoreJson">Restore from JSON</button>
+                    </div>
+                  </details>
+                </div>
+                <input id="import-file" type="file" accept=".json,application/json" hidden />
+                <input id="restore-file" type="file" accept=".json,application/json" hidden />
+              </div>
+              <div id="filter-actions" class="filter-actions">
+                <div id="active-filters" class="filter-chips"></div>
+                <button class="btn" type="button" id="clear-filters" hidden data-i18n="clearFilters">Clear filters</button>
+                <button class="btn" type="button" id="clear-search" hidden data-i18n="clearSearch">Clear search</button>
+                <button class="btn" type="button" id="clear-view" hidden data-i18n="clearView">View full library</button>
+              </div>
+              <p id="result-count" class="result-count" role="status"></p>
+              <p class="empty-state" id="empty-message" data-i18n="empty" hidden>Your library is empty. Select “Add series” to get started.</p>
+              <p class="empty-state" id="no-matches" data-i18n="noMatches" hidden>No series match your search or filters.</p>
+              <ul class="series-list" id="series-list"></ul>
+            </div>
+          </div>
+        </section>
+        <section class="app-main" id="detail" aria-labelledby="detail-heading" hidden>
+          <nav class="library-links" aria-label="Back to list" data-i18n-aria-label="backList">
+            <a class="back-link" id="detail-back" href="#" data-i18n="backLibrary">Back to library</a>
+            <a class="back-link" id="detail-all" href="#" hidden data-i18n="clearView">View full library</a>
+          </nav>
+          <div class="heading-row">
+            <div>
+              <h1 id="detail-heading" tabindex="-1"></h1>
+              <p id="detail-format" data-i18n="miniseries" hidden>Miniseries</p>
+              <div class="status-pair" id="detail-statuses"></div>
+            </div>
+            <a class="btn primary" id="edit-series" data-i18n="edit">Edit series</a>
+          </div>
+          <div class="detail-grid">
+            <section class="section-card">
+              <h2 data-i18n="tracking">Tracking</h2>
+              <dl class="fact-grid">
+                <dt data-i18n="personal">Watch status</dt><dd id="detail-personal"></dd>
+                <dt data-i18n="productionStatus">Production status</dt><dd id="detail-production"></dd>
+                <dt data-i18n="progress">Progress</dt><dd id="detail-progress"></dd>
+              </dl>
+            </section>
+            <section class="section-card" id="detail-notes-section" hidden>
+              <h2 data-i18n="notes">Notes</h2>
+              <p class="notes" id="detail-notes"></p>
+            </section>
+          </div>
+          <section class="section-card detail-premiere" id="detail-premiere" aria-labelledby="detail-premiere-heading" hidden>
+            <h2 id="detail-premiere-heading"></h2>
+            <p class="notes" id="detail-premiere-date"></p>
+          </section>
+          <section class="section-card detail-premiere" id="legacy-premiere" hidden>
+            <h2 data-i18n="legacy">Next season date from an older backup</h2>
+            <p id="legacy-premiere-date"></p>
+          </section>
+          <section class="section-card detail-premiere" id="detail-wikipedia" hidden>
+            <h2>Wikipedia</h2>
+            <a id="wiki-link" target="_blank" rel="noopener noreferrer" data-i18n="openWiki">Open Wikipedia article</a>
+          </section>
+          <section class="section-card detail-services" id="detail-services" aria-labelledby="detail-services-heading" hidden>
+            <h2 id="detail-services-heading" data-i18n="services">Services</h2>
+            <div class="form-grid" id="detail-service-groups"></div>
+          </section>
+          <div class="form-actions">
+            <button class="btn danger" id="delete-series" type="button" data-i18n="deleteSeries">Delete series</button>
+          </div>
+        </section>
+        <section class="app-main" id="editor" aria-labelledby="editor-heading" hidden>
+          <a class="back-link" id="editor-back" data-i18n="editorLibrary">← Library</a>
+          <h1 id="editor-heading" tabindex="-1"></h1>
+          <form id="series-form">
+            <div class="form-actions form-actions-top" id="editor-top-actions" hidden>
+              <a class="btn" data-cancel-edit data-i18n="cancel">Cancel</a>
+              <button class="btn primary" data-save-series type="submit" data-i18n="saveChanges">Save changes</button>
+            </div>
+            <p class="form-error" id="form-error" role="alert" tabindex="-1" hidden></p>
+            <fieldset class="editor-fields" id="editor-fields">
+              <div class="section-card">
+                <label class="field" data-i18n="title">Title (required)
+                  <input class="control" name="title" type="text" required />
+                </label>
+                <label class="format-check">
+                  <input type="checkbox" name="isMiniseries" />
+                  <span data-i18n="miniseries">Miniseries</span>
+                </label>
+                <p class="form-error duplicate-error" id="duplicate-error" role="alert" hidden></p>
+              </div>
+              <div class="section-card">
+                <h2 data-i18n="tracking">Tracking</h2>
+                <div class="form-grid">
+                  <label class="field" data-i18n="personal">Watch status
+                    <select class="control" name="personalStatus"></select>
+                  </label>
+                  <label class="field" data-i18n="productionStatus">Production status
+                    <select class="control" name="productionStatus"></select>
+                  </label>
+                </div>
+                <fieldset class="viewing-progress">
+                  <legend data-i18n="lastSeen">Last watched (optional)</legend>
+                  <div class="form-grid">
+                    <label class="field" data-i18n="season">Season
+                      <input class="control" name="season" type="text" inputmode="numeric" maxlength="3" />
+                    </label>
+                    <label class="field" data-i18n="episode">Episode
+                      <input class="control" name="episode" type="text" inputmode="numeric" maxlength="5" />
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+              <label class="section-card field" hidden data-i18n="seriesPremiere">Series premiere
+                <input class="control" name="upcomingPremiere" type="text" placeholder="Date to be confirmed" data-i18n-placeholder="dateTbd" disabled />
+              </label>
+              <label class="section-card field" hidden data-i18n="nextPremiere">Next season premiere
+                <input class="control" name="renewedPremiere" type="text" placeholder="Date to be confirmed" data-i18n-placeholder="dateTbd" disabled />
+              </label>
+              <section class="section-card" id="editor-legacy" aria-labelledby="editor-legacy-heading" hidden>
+                <h2 id="editor-legacy-heading" data-i18n="legacy">Next season date from an older backup</h2>
+                <p id="editor-legacy-date"></p>
+                <label class="format-check">
+                  <input type="checkbox" name="removeLegacyDate" aria-describedby="editor-legacy-date" disabled />
+                  <span data-i18n="removeLegacyDate">Remove this date</span>
+                </label>
+              </section>
+              <div class="section-card">
+                <h2 data-i18n="services">Services</h2>
+                <div class="service-rows" id="service-rows"></div>
+                <button class="btn" id="add-service" type="button" data-i18n="addService">Add service</button>
+              </div>
+              <section class="section-card wiki-editor" aria-labelledby="wiki-heading">
+                <h2 id="wiki-heading">Wikipedia</h2>
+                <label class="field" data-i18n="wikiUrl">Article link (optional)
+                  <input class="control" name="wikipediaUrl" type="url" />
+                </label>
+                <label class="field" data-i18n="wikiTitle">Search by title
+                  <input class="control" name="wikiQuery" type="search" />
+                </label>
+                <div class="wiki-actions">
+                  <button class="btn" id="wiki-search" type="button" data-i18n="wikiSearch">Search Wikipedia</button>
+                  <button class="btn" id="wiki-english" type="button" data-i18n="wikiEnglish">Try in English</button>
+                </div>
+                <p id="wiki-status" role="status"></p>
+                <ul id="wiki-results"></ul>
+                <small class="wiki-source" data-i18n="wikiSource">Source: Wikipedia</small>
+              </section>
+              <div class="section-card">
+                <label class="field" data-i18n="notes">Notes
+                  <textarea class="control" name="notes" rows="4"></textarea>
+                </label>
+              </div>
+            </fieldset>
+            <div class="form-actions">
+              <a class="btn" data-cancel-edit data-i18n="cancel">Cancel</a>
+              <button class="btn primary" data-save-series type="submit" data-i18n="save">Save series</button>
+            </div>
+          </form>
+        </section>
+      </main>
+      <footer class="info-links" aria-label="SeriBookmark information" data-i18n-aria-label="info">
+        <div>
+          <a href="../?overview" data-i18n="overview">Overview</a>
+          <a href="./information.html#help" aria-haspopup="dialog" data-i18n="help">Help</a>
+        </div>
+        <div>
+          <a href="./information.html#about" aria-haspopup="dialog" data-i18n="about">About SeriBookmark</a>
+          <a href="./information.html#privacy" aria-haspopup="dialog" data-i18n="privacy">Privacy and data</a>
+        </div>
+        <small class="footer-version"><span data-i18n="versionLabel">Version</span> %APP_VERSION%</small>
+      </footer>
+    </div>
+    <!-- information-dialog -->
+    <dialog class="app-dialog filter-dialog" id="filter-dialog" aria-labelledby="filter-heading">
+      <div class="filter-body">
+        <h2 id="filter-heading" data-i18n="filters">Filters</h2>
+        <fieldset><legend data-i18n="formatLabel">Format</legend><div class="state-options" id="format-options"></div></fieldset>
+        <fieldset><legend data-i18n="personal">Watch status</legend><div class="state-options" id="personal-options"></div></fieldset>
+        <fieldset><legend data-i18n="productionStatus">Production status</legend><div class="state-options" id="production-options"></div></fieldset>
+        <fieldset>
+          <legend data-i18n="where">Where to watch</legend>
+          <label class="field" data-i18n="findPlatform">Search platforms<input type="search" class="control" id="platform-search" /></label>
+          <div class="platform-options" id="platform-options"></div>
+          <p id="platform-message" role="status"></p>
+          <p id="platform-count" role="status"></p>
+        </fieldset>
+      </div>
+      <div class="form-actions">
+        <button class="btn" id="cancel-filters" type="button" data-i18n="cancel">Cancel</button>
+        <button class="btn primary" id="apply-filters" type="button" data-i18n="results">Show results</button>
+      </div>
+    </dialog>
+    <dialog class="app-dialog" id="import-dialog" aria-labelledby="import-heading" aria-describedby="import-description">
+      <form method="dialog">
+        <h2 id="import-heading" data-i18n="importSeries">Import series</h2>
+        <p id="import-description"></p>
+        <label class="import-option">
+          <input id="complete-fields" type="checkbox" />
+          <span data-i18n="fill">Fill in empty fields</span>
+        </label>
+        <div class="form-actions">
+          <button class="btn" value="cancel" autofocus data-i18n="cancel">Cancel</button>
+          <button class="btn primary" value="import" data-i18n="importSeries">Import series</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="app-dialog" id="restore-dialog" aria-labelledby="restore-heading" aria-describedby="restore-description restore-warning">
+      <form method="dialog">
+        <h2 id="restore-heading" data-i18n="restoreLibrary">Restore library</h2>
+        <p id="restore-description"></p>
+        <p id="restore-warning" data-i18n="restoreWarning">This will replace your entire library. Any series or changes missing from the backup will be lost.</p>
+        <div class="form-actions">
+          <button class="btn" value="cancel" autofocus data-i18n="cancel">Cancel</button>
+          <button class="btn danger" value="restore" data-i18n="restoreLibrary">Restore library</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="app-dialog" id="discard-dialog" aria-labelledby="discard-heading" aria-describedby="discard-description">
+      <form method="dialog">
+        <h2 id="discard-heading" data-i18n="discardHeading">Discard changes?</h2>
+        <p id="discard-description" data-i18n="discardPrompt">You have unsaved changes. If you leave now, you’ll lose them.</p>
+        <div class="form-actions">
+          <button class="btn" value="keep" autofocus data-i18n="keepEditing">Keep editing</button>
+          <button class="btn danger" value="discard" data-i18n="discardChanges">Discard changes</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="app-dialog" id="delete-dialog" aria-labelledby="delete-heading" aria-describedby="delete-description">
+      <form method="dialog">
+        <h2 id="delete-heading" data-i18n="deleteSeries">Delete series</h2>
+        <p id="delete-description"></p>
+        <div class="form-actions">
+          <button class="btn" value="cancel" autofocus data-i18n="cancel">Cancel</button>
+          <button class="btn danger" value="delete" data-i18n="delete">Delete</button>
+        </div>
+      </form>
+    </dialog>
+    <template id="service-row-template">
+      <fieldset class="service-row">
+        <legend></legend>
+        <div class="form-grid">
+          <label class="field" data-i18n="platform">Platform
+            <select class="control" name="provider" required></select>
+          </label>
+          <label class="field" hidden data-i18n="serviceName">Service name
+            <input class="control" name="customName" type="text" disabled required />
+          </label>
+          <label class="field" data-i18n="onPlatform">On this platform
+            <select class="control" name="use">
+              <option value="available" data-i18n="canWatch">I can watch it</option>
+              <option value="watched" data-i18n="didWatch">I watched it</option>
+            </select>
+          </label>
+          <label class="field" data-i18n="seasons">Seasons
+            <select class="control" name="seasonMode">
+              <option value="unknown" data-i18n="unspecified">Not specified</option>
+              <option value="single" data-i18n="single">One season</option>
+              <option value="range" data-i18n="range">Season range</option>
+              <option value="all" data-i18n="allSeasons">All seasons</option>
+            </select>
+          </label>
+          <label class="field" hidden><span data-i18n="season">Season</span>
+            <input class="control" name="seasonFrom" type="text" inputmode="numeric" maxlength="3" disabled required />
+          </label>
+          <label class="field" hidden data-i18n="toSeason">Last season
+            <input class="control" name="seasonTo" type="text" inputmode="numeric" maxlength="3" disabled required />
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="btn danger" data-remove-service type="button"></button>
+        </div>
+      </fieldset>
+    </template>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

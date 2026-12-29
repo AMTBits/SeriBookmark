@@ -1,0 +1,23 @@
+* text=auto
+
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Preserve resource bytes on checkout.
+/LICENSE text eol=crlf
+/THIRD_PARTY_NOTICES.txt text eol=lf
+/public/fonts/OFL.txt text eol=crlf
+/public/app/manifest.es.webmanifest text eol=crlf
+/public/app/manifest.en.webmanifest text eol=lf
+/public/app/seribookmark.svg text eol=lf
+
+*.pdf binary
+*.psd binary
+*.png binary
+*.woff2 binary
+*.zip binary

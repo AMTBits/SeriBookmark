@@ -1,0 +1,45 @@
+/* Balanced */
+:root, #info-dialog {
+  color-scheme: dark;
+  --page: #1c1c1c;
+  --surface: #282828;
+  --input: #303030;
+  --selected: #26364f;
+  --production: #373737;
+  --text: #dfdfdf;
+  --muted: #b0b0b0;
+  --title: #70a3f7;
+  --section: #44a6d0;
+  --link: #b2cdff;
+  --brand: #83aeff;
+  --brand-ink: #101828;
+  --danger: #ff6b6d;
+  --line: #808080;
+  --divider: #414141;
+  --logo: #3667b6;
+  --backdrop: #0009;
+  --dialog-shadow: #0007;
+}
+
+/* Glacier */
+:root[data-theme="light"], :root[data-theme="light"] #info-dialog {
+  color-scheme: light;
+  --page: #edf1fa;
+  --surface: #ffffff;
+  --input: #f5f7fe;
+  --selected: #dce5ff;
+  --production: #eaeef7;
+  --text: #192340;
+  --muted: #4f5c79;
+  --title: #2d479b;
+  --section: #4a5186;
+  --link: #2e49ad;
+  --brand: #3a50bc;
+  --brand-ink: #ffffff;
+  --danger: #ad2842;
+  --line: #7887a7;
+  --divider: #d6ddf0;
+  --logo: #3a50bc;
+  --backdrop: #15244366;
+  --dialog-shadow: #13254b40;
+}

@@ -1,0 +1,231 @@
+.app-dialog p + p { margin-top: .75em; }
+.app-dialog {
+  width: min(420px, calc(100% - 32px));
+  padding: 24px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.app-dialog::backdrop { background: var(--backdrop); }
+
+html:has(#info-dialog[open]) { overflow: hidden; }
+#info-dialog {
+  width: min(700px, 94vw);
+  max-width: none;
+  max-height: 85dvh;
+  padding: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  box-shadow: 0 16px 70px var(--dialog-shadow);
+}
+#info-dialog[open] { display: flex; flex-direction: column; }
+#info-dialog.show-help { width: min(892px, 94vw); height: 85dvh; }
+.info-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  padding: 10px 15px 10px 22px;
+  border-bottom: 1px solid var(--divider);
+  position: relative;
+  z-index: 2;
+}
+#info-heading { color: var(--title); font-size: 1.3125rem; line-height: 1.25; letter-spacing: -.03em; margin: 0; }
+#info-close { margin-left: auto; }
+#info-back, #info-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 7px;
+  font-size: .9rem;
+  font-weight: 550;
+}
+#info-back:hover, #info-close:hover { background: var(--divider); color: var(--text); }
+.info-header > button svg, #help-topics svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.info-body { min-height: 0; display: flex; }
+.show-help .info-body { flex: 1; }
+#info-content, #help-topics {
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+#info-content { flex: 1; position: relative; padding: 22px 24px; overflow-anchor: none; }
+:is(.about, .privacy) { line-height: 1.6; }
+.about-version { font-size: .9rem; color: var(--muted); font-weight: 600; }
+.branding { overflow-wrap: anywhere; }
+.branding p > strong:first-child { color: var(--section); }
+#branding > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; }
+:is(.about, .privacy) > h3 { margin: 22px 0 6px; color: var(--section); font-size: 1.1rem; }
+:is(.about, .privacy) ul { padding-left: 1.25em; margin: 0; }
+:is(.about, .privacy) li::marker { color: var(--brand); }
+:is(.about, .privacy) li a { display: inline-flex; align-items: center; min-height: 44px; }
+.privacy h4 { margin: 16px 0 4px; font-size: 1rem; }
+.privacy h3 + h4 { margin-top: 6px; }
+.privacy .privacy-updated {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--divider);
+  color: var(--muted);
+  font-size: .9rem;
+}
+.show-help #info-content { padding-top: 0; }
+#help-topics {
+  flex: none;
+  width: 31%;
+  padding: 20px 12px;
+  background: var(--input);
+  border-right: 1px solid var(--divider);
+}
+#help-topics p {
+  margin: 4px 12px 14px;
+  font-weight: 700;
+  font-size: .75rem;
+  letter-spacing: .08em;
+  color: var(--section);
+  text-transform: uppercase;
+}
+#help-topics button {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 12px;
+  min-height: 54px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  text-align: left;
+  font-size: .9375rem;
+  line-height: 1.35;
+  font-weight: 500;
+}
+#help-topics button + button { margin-top: 5px; }
+#help-topics svg { color: var(--muted); }
+#help-topics small { display: none; }
+#help-topics button:hover { background: var(--divider); }
+#help-topics button[aria-current] {
+  background: var(--selected);
+  color: var(--link);
+  font-weight: 680;
+  box-shadow: inset 3px 0 var(--brand);
+}
+#help-topics [aria-current] svg { color: var(--brand); }
+.help-topic { container-type: inline-size; }
+.help-topic h3 { color: var(--section); }
+#info-content .help-topic h3 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface);
+  padding: 20px 0 16px;
+  margin: 0;
+  border-bottom: 1px solid var(--divider);
+  font-size: 1.3125rem;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+.help-topic details { border-bottom: 1px solid var(--divider); }
+.help-topic summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 17px 2px;
+  font-weight: 580;
+  line-height: 1.42;
+  list-style: none;
+  cursor: pointer;
+  scroll-margin-top: 96px;
+}
+.help-topic summary::-webkit-details-marker { display: none; }
+.help-topic summary::after, #help-topics button::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-right: 1.7px solid var(--muted);
+  border-bottom: 1.7px solid var(--muted);
+  margin: 5px 6px 0 auto;
+  transform: rotate(45deg);
+}
+#help-topics button::after { display: none; }
+.help-topic details[open] summary::after { transform: rotate(225deg); margin-top: 9px; border-color: var(--brand); }
+.help-number { flex: none; color: var(--muted); font-size: .8125rem; min-width: 23px; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.help-topic details[open] .help-number { color: var(--brand); }
+.help-topic summary:hover, .help-topic details[open] summary { color: var(--link); }
+.help-answer { font-size: .9375rem; line-height: 1.57; padding: 0 5px 20px 37px; }
+.help-answer > * + * { margin-top: 13px; }
+.help-answer strong { color: var(--text); font-weight: 660; }
+.help-answer :is(ol, ul) { padding-left: 1.4em; margin-bottom: 0; }
+.help-answer :is(ol, ul):first-child { margin-top: 0; }
+.help-answer li + li { margin-top: 8px; }
+.help-answer li::marker { font-weight: 650; color: var(--brand); }
+.help-answer code { color: var(--link); background: var(--input); font-size: .94em; padding: 1px 3px; }
+.help-warning, .privacy-warning { padding: 12px 14px; border-left: 3px solid var(--brand); border-radius: 3px 7px 7px 3px; background: var(--selected); }
+:is(.help-warning, .privacy-warning) strong:first-child, .help-browser strong, [data-question="5.3"] tr:last-child td:first-child strong { color: var(--link); }
+.help-browser { padding-top: 10px; border-top: 1px solid var(--divider); }
+.help-answer table { width: 100%; border-collapse: collapse; line-height: 1.48; }
+.help-answer :is(td, th) { padding: 10px 8px; border-bottom: 1px solid var(--divider); text-align: left; vertical-align: top; }
+.help-answer th { background: var(--input); font-size: .9em; color: var(--muted); font-weight: 550; }
+.help-answer td:first-child { width: 36%; }
+
+/* On short screens, leave room to read the focused question. */
+@media (height < 16em) {
+  #info-content .help-topic h3 { position: static; }
+  #info-content .help-topic summary { scroll-margin-top: 0; }
+}
+
+@container (max-width: 455px) {
+  .help-answer { padding-inline: 1px; }
+  .help-answer :is(table, tbody, tr, td) { display: block; }
+  .help-answer thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .help-answer tr + tr { border-top: 1px solid var(--divider); padding-top: 11px; }
+  .help-answer tr { padding-bottom: 11px; }
+  .help-answer td { padding: 0; border: 0; }
+  .help-answer td:first-child { width: auto; }
+  .help-answer td + td { margin-top: 4px; }
+}
+
+@media (max-width: 750px) {
+  #info-dialog, #info-dialog.show-help {
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    border: 0;
+    margin: 0;
+  }
+  .info-header { padding: 8px; gap: 4px; }
+  #info-heading { font-size: 1.1875rem; }
+  #info-back[hidden] + h2 { padding-left: 10px; }
+  #info-close span { display: none; }
+  #info-content { padding-inline: 18px; }
+  #info-content .help-topic h3 { font-size: 1.25rem; }
+  #help-topics { width: 100%; background: var(--surface); padding: 12px 20px; border: 0; }
+  #help-topics p { margin: 8px 0 6px; }
+  #help-topics button { padding: 13px 2px; min-height: 80px; gap: 15px; border-radius: 0; border-bottom: 1px solid var(--divider); font-size: 1rem; font-weight: 600; }
+  #help-topics button + button { margin: 0; }
+  #help-topics svg { width: 22px; height: 22px; color: var(--brand); }
+  #help-topics small { display: block; font-size: .8125rem; font-weight: 400; color: var(--muted); margin-top: 4px; }
+  #help-topics button::after { display: block; margin-top: 0; transform: rotate(-45deg); }
+  .help-topic summary { gap: 8px; }
+  .help-answer { font-size: 1rem; }
+}

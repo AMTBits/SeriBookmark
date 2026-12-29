@@ -1,0 +1,24 @@
+{
+  "name": "seribookmark",
+  "version": "1.0.0",
+  "license": "MPL-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "packageManager": "npm@10.9.2",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:pages-test": "vite build --mode pages-test",
+    "preview": "vite preview",
+    "preview:pages-test": "vite preview --mode pages-test",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "devDependencies": {
+    "marked": "13.0.3",
+    "playwright": "1.62.1",
+    "vite": "8.3.8"
+  }
+}

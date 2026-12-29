@@ -1,0 +1,25 @@
+{
+  "format": "series-tracker",
+  "version": 2,
+  "exportedAt": "2026-12-01T10:00:00.000Z",
+  "series": [
+    {
+      "title": "Control v2",
+      "personalStatus": "caughtUp",
+      "productionStatus": "renewed",
+      "season": 2,
+      "episode": 8,
+      "notes": "Control",
+      "services": [
+        {
+          "provider": "netflix",
+          "customName": "",
+          "use": "available",
+          "allSeasons": true,
+          "seasonFrom": null,
+          "seasonTo": null
+        }
+      ]
+    }
+  ]
+}

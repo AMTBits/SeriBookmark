@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#282828" />
+    <!-- initial-theme -->
+    <link rel="manifest" href="/app/manifest.en.webmanifest" />
+    <link rel="icon" href="/app/seribookmark.svg?v=play" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/app/seribookmark-play-192.png" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <title data-i18n="infoTitle">Help, about SeriBookmark and privacy</title>
+  </head>
+  <body>
+    <div class="app-window">
+      <header class="app-bar">
+        <a class="brand" href="./"><!-- brand --></a>
+        <a href="./" data-i18n="library">Library</a>
+      </header>
+      <main class="app-main info-page">
+        <h1 data-i18n="info">SeriBookmark information</h1>
+        <nav class="library-links" aria-label="Contents" data-i18n-aria-label="contents"><a href="#help" data-i18n="help">Help</a><a href="#about" data-i18n="about">About SeriBookmark</a><a href="#privacy" data-i18n="privacy">Privacy and data</a></nav>
+        <section class="section-card" id="help">
+          <h2 data-i18n="help">Help</h2>
+          <!-- help -->
+        </section>
+        <!-- information -->
+      </main>
+    </div>
+    <script type="module">
+      import { setupPreferences } from '../src/i18n/selector.js';
+      const previousSections = {
+        '#acerca': '#about', '#privacidad': '#privacy', '#identidad': '#branding', '#licencias': '#licenses',
+      };
+      // Keep question numbers when resolving old links in either language.
+      function showDestination() {
+        const hash = previousSections[location.hash] ?? location.hash.replace(/^#ayuda(?=-|$)/, '#help');
+        if (hash !== location.hash) return location.replace(hash);
+        const lang = document.documentElement.lang;
+        const match = /^#help-(\d+)(?:\.(\d+))?$/.exec(location.hash);
+        let target = document.getElementById(hash.slice(1));
+        if (match) {
+          const help = document.querySelector(`#help > [lang="${lang}"]`);
+          target = match[2]
+            ? help.querySelector(`[data-question="${match[1]}.${match[2]}"]`)
+            : help.children[Number(match[1]) - 1];
+          if (target?.matches('details')) target.open = true;
+        } else if (location.hash === '#licenses') {
+          target = document.querySelector(`#about > [lang="${lang}"] [data-licenses]`);
+        }
+        target?.scrollIntoView();
+      }
+      setupPreferences(showDestination);
+      window.addEventListener('hashchange', showDestination);
+      document.fonts.ready.then(showDestination);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "format": "series-tracker",
+  "version": 1,
+  "exportedAt": "2026-12-01T10:00:00.000Z",
+  "series": [
+    {
+      "title": "Control v1",
+      "personalStatus": "caughtUp",
+      "productionStatus": "renewed",
+      "season": 2,
+      "episode": 8,
+      "notes": "Control"
+    }
+  ]
+}
