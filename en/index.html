@@ -1,0 +1,1325 @@
+<!doctype html>
+<html lang="en" data-locale="en" id="top">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>// Vite injects this before the stylesheets to avoid a flash of the wrong theme.
+(() => {
+  let theme;
+  try { theme = localStorage.getItem('serifolio.theme'); } catch { /* Use the system theme. */ }
+  if (theme !== 'light' && theme !== 'dark') {
+    theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.documentElement.dataset.theme = theme;
+})();
+</script>
+    <script>
+      // Start before first paint and keep the deployment subdirectory, if any.
+      try {
+        const startPage = localStorage.getItem('seribookmark.startPage');
+        // Keep Back and Forward consistent when the browser rebuilds the page instead of restoring it.
+        const fromHistory = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+        const query = new URLSearchParams(location.search);
+        const showOverview = query.has('overview') || query.has('presentacion');
+        if (!document.documentElement.dataset.locale && !showOverview && !fromHistory && (startPage === 'library' ||
+            (startPage !== 'overview' && localStorage.getItem('seribookmark.libraryUsed') === '1'))) {
+          location.replace('./app/');
+        }
+      } catch { /* Keep the presentation available when storage is blocked. */ }
+
+      // Reveal the static page even if the landing module fails to load.
+      document.documentElement.classList.add('loading-language');
+      document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('loading-language'));
+    </script>
+    <link rel="icon" href="../app/seribookmark.svg?v=play" type="image/svg+xml" />
+    <link rel="canonical" href="https://seribookmark.com/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://seribookmark.com/" />
+    <link rel="alternate" hreflang="es" href="https://seribookmark.com/es/" />
+    <link rel="alternate" hreflang="en" href="https://seribookmark.com/en/" />
+    <title data-other="SeriBookmark | Organiza tus series y recuerda por dónde ibas">SeriBookmark | Track your TV shows and where you left off</title>
+    <meta name="description" content="Organize your favorite TV shows, track the last episode you watched and remember where to keep watching. No sign-up, no ads. Your data stays on your device." data-other="Organiza tus series favoritas, recuerda el último episodio que viste y guarda dónde seguir viéndolas. Sin registro, sin publicidad y con tus datos en tu dispositivo." />
+    <script type="module" crossorigin src="../assets/selector-CmTjJWSp.js"></script>
+    <script type="module" crossorigin src="../assets/information-ZW44qfcM.js"></script>
+    <script type="module" crossorigin src="../assets/main-D7IahhD0.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/main-BPvFbOe4.css">
+  </head>
+  <body>
+    <a class="skip" href="#content"><span data-other="Saltar al contenido">Skip to content</span></a>
+    <header>
+      <div class="wrap">
+        <a class="logo" href="#top"><img src="../app/seribookmark.svg" width="37" height="37" alt="">SeriBookmark</a>
+        <nav id="sections" aria-label="Sections" data-other-label="Secciones">
+          <a href="#features"><span data-other="Funciones">Features</span></a>
+          <a href="#how-it-works"><span data-other="Cómo funciona">How it works</span></a>
+          <a href="#your-data"><span data-other="Tus datos">Your data</span></a>
+          <a href="#installation"><span data-other="Instalación">Installation</span></a>
+        </nav>
+        <div class="tools">
+          <button class="preferences-toggle" aria-expanded="false" aria-label="Preferences" data-other-label="Preferencias" aria-controls="preferences-panel"><svg aria-hidden="true" class="icon gear" viewBox="0 0 24 24"><path d="M10 2h4l.6 2.5 2 .9 2.3-1.3 2.1 3.5-2 1.8v4.8l2 1.8-2.1 3.5-2.3-1.1-2 .9L14 22h-4l-.6-2.7-2-.9-2.3 1.1L3 16l2-1.8V9.4L3 7.6l2.1-3.5 2.3 1.3 2-.9ZM15.2 12a3.2 3.2 0 1 1-6.4 0 3.2 3.2 0 0 1 6.4 0"/></svg><span><span data-other="Preferencias">Preferences</span></span><svg aria-hidden="true" class="icon down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+          <a class="small" href="../app/"><span data-other="Abrir">Open</span><span class="suffix"> <span data-other="la app">the app</span></span></a>
+          <button id="menu" aria-label="Menu" data-other-label="Menú" aria-expanded="false" aria-controls="sections"><svg aria-hidden="true" class="icon menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        </div>
+      </div>
+    </header>
+    <aside id="language-notice" hidden lang="es">
+      <div class="wrap">
+        <div>¿Prefieres ver esta página en español? <a href="../es/">Ver en español</a></div>
+        <button type="button" aria-label="Cerrar aviso">×</button>
+      </div>
+    </aside>
+    <main id="content">
+
+      <section class="hero" id="overview">
+        <div class="wrap">
+          <div class="copy">
+            <h1><span data-other="¿Por dónde">Where did you</span><br><span data-other="ibas en"></span> <em><span data-other="tu serie?">leave off?</span></em></h1>
+            <p><span data-other="Organiza tus series, recuerda el último episodio que viste y guarda dónde puedes seguir viéndolas. Todo en tu propia biblioteca.">Organize your series, keep track of the last episode you watched and note where you can keep watching. All in your own library.</span></p>
+            <div class="actions">
+              <a class="cta" href="../app/"><span data-other="Abrir SeriBookmark">Open SeriBookmark</span> <svg aria-hidden="true" class="icon go" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+              <a href="#how-it-works"><span data-other="Ver cómo funciona">See how it works</span> <svg aria-hidden="true" class="icon more" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+            </div>
+            <div class="checks"><span><svg aria-hidden="true" class="icon ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span data-other="Sin registro.">No sign-up required.</span></span><span><svg aria-hidden="true" class="icon ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span data-other="Sin publicidad.">No ads.</span></span><span><svg aria-hidden="true" class="icon ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span data-other="Almacenamiento local.">Local storage.</span></span>
+            </div>
+          </div>
+          <div class="devices">
+            <div class="deco"></div>
+            <div class="pc">
+              <img data-capture="library" loading="lazy" src="../images/en/library-light.png" width="1620" height="1026" alt="">
+            </div>
+            <div class="mobile">
+              <img data-capture="phone" loading="lazy" src="../images/en/phone-light.png" width="585" height="1223" alt="">
+            </div>
+          </div>
+        </div>
+        <div class="track" aria-hidden="true"></div>
+      </section>
+
+      <section class="features" id="features">
+        <div class="wrap">
+          <div class="heading">
+            <h2><span data-other="Todas tus series, bajo control.">Keep track of all your series.</span></h2>
+            <p><span data-other="Desde las que tienes pendientes hasta las que ya has terminado.">From the ones you plan to watch to the ones you’ve already finished.</span></p>
+          </div>
+          <div class="grid">
+            <article><svg aria-hidden="true" class="icon fichas" viewBox="0 0 24 24"><path d="M6 6V5q0-2 2-2h12q2 0 2 2v8q0 2-2 2h-1M4 8h11q2 0 2 2v9q0 2-2 2H4q-2 0-2-2v-9q0-2 2-2ZM5.8 12.5h7.4M5.8 16.4h4.4"/></svg>
+              <div>
+                <h3><span data-other="Organiza tu biblioteca">Organize your library</span></h3>
+                <p><span data-other="Guarda las series que quieres ver, las que estás viendo y las que ya has terminado.">Save the series you want to watch, the ones you’re watching and the ones you’ve already finished.</span></p>
+              </div>
+            </article>
+            <article><svg aria-hidden="true" class="icon mark" viewBox="0 0 24 24"><path d="M5 5q0-2 2-2h10q2 0 2 2v16l-7-5-7 5Z"/></svg>
+              <div>
+                <h3><span data-other="Recuerda por dónde ibas">Remember where you left off</span></h3>
+                <p><span data-other="Anota la última temporada y el último episodio que has visto para saber dónde retomar cada serie.">Note the last season and episode you watched so you know where to pick up each series.</span></p>
+              </div>
+            </article>
+            <article><svg aria-hidden="true" class="icon tv" viewBox="0 0 24 24"><path d="M4 4h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM8 21h8M12 17v4"/></svg>
+              <div>
+                <h3><span data-other="Recuerda dónde verla">Remember where to watch</span></h3>
+                <p><span data-other="Registra en qué plataformas puedes ver cada serie y en cuáles la viste anteriormente.">Record which streaming services offer each series and where you watched it before.</span></p>
+              </div>
+            </article>
+            <article><svg aria-hidden="true" class="icon cal" viewBox="0 0 24 24"><path d="M3 6q0-2 2-2h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2ZM7 2v5M17 2v5M3 10h18m-13 5 2 2 5-4"/></svg>
+              <div>
+                <h3><span data-other="Apunta los próximos estrenos">Save upcoming premiere dates</span></h3>
+                <p><span data-other="Anota cuándo se estrena una serie o cuándo llega su próxima temporada.">Note when a series premieres or when its next season starts.</span></p>
+              </div>
+            </article>
+            <article><svg aria-hidden="true" class="icon note" viewBox="0 0 24 24"><path d="M5 3h14q1 0 1 1v11l-6 6H5q-1 0-1-1V4Z M14 21v-6h6M8 8h8M8 12h5"/></svg>
+              <div>
+                <h3><span data-other="Añade tus propias notas">Add your own notes</span></h3>
+                <p><span data-other="Guarda recomendaciones, impresiones o cualquier detalle que quieras recordar.">Save recommendations, thoughts or any details you want to remember.</span></p>
+              </div>
+            </article>
+            <article><svg aria-hidden="true" class="icon world" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2C6 6 6 18 12 22 18 18 18 6 12 2"/></svg>
+              <div>
+                <h3><span data-other="Consulta más información">Find out more</span></h3>
+                <p><span data-other="Guarda el enlace al artículo de Wikipedia de cada serie para consultarlo cuando quieras.">Save a link to each series’ Wikipedia article so you can read it whenever you like.</span></p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="steps" id="how-it-works">
+        <div class="wrap">
+          <div class="heading">
+            <h2><span data-other="Empieza en tres sencillos pasos.">Get started in three easy steps.</span></h2>
+            <p><span data-other="Solo necesitas el nombre de una serie para empezar a crear tu biblioteca.">All you need to start building your library is the title of a series.</span></p>
+          </div>
+          <div class="grid">
+            <article>
+              <div class="crop ex0">
+                <img data-capture="add" loading="lazy" src="../images/en/add-light.png" width="585" height="1223" alt="">
+              </div>
+              <h3><span class="num">01.</span> <span data-other="Añade una serie">Add a series</span></h3>
+              <p><span data-other="Escribe el título de la serie y guárdala. Puedes completar el resto de la información cuando quieras.">Enter the series title and save it. You can fill in the remaining details whenever you like.</span></p>
+            </article>
+            <article>
+              <div class="crop ex1">
+                <img data-capture="progress" loading="lazy" src="../images/en/progress-light.png" width="585" height="1223" alt="">
+              </div>
+              <h3><span class="num">02.</span> <span data-other="Registra tu progreso">Track your progress</span></h3>
+              <p><span data-other="Indica hasta qué temporada y episodio has llegado, dónde estás viendo la serie y añade cualquier información que quieras recordar.">Enter the season and episode you’ve reached, specify where you’re watching the series and add any details you want to remember.</span></p>
+            </article>
+            <article>
+              <div class="crop ex2">
+                <img data-capture="list" loading="lazy" src="../images/en/list-light.png" width="585" height="1223" alt="">
+              </div>
+              <h3><span class="num">03.</span> <span data-other="Retómala cuando quieras">Pick up where you left off</span></h3>
+              <p><span data-other="Abre tu biblioteca y consulta de un vistazo por dónde ibas en cada serie. Actualiza tu progreso a medida que avances.">Open your library anytime and see at a glance where you left off in each series. Update your progress as you go.</span></p>
+            </article>
+          </div>
+          <div class="noteBlock">
+            <h3><span data-other="¿Dónde se guarda tu biblioteca?">Where is your library stored?</span></h3>
+            <p><span data-other="SeriBookmark guarda tu biblioteca en una base de datos interna del navegador que utilizas, en tu propio dispositivo. No necesitas una cuenta ni dependes de un servidor remoto para almacenar tus series.">SeriBookmark stores your library in your browser’s built-in database, on your own device. You don’t need an account or a remote server to store your series.</span></p>
+            <p><span data-other="También puedes exportar tu biblioteca a un archivo y trasladar tus series, tu progreso y tus notas a otro navegador o dispositivo.">You can also export your library to a file and move your series, progress and notes to another browser or device.</span></p>
+            <a class="link" href="#your-data"><b><span data-other="Descubre cómo gestionar y trasladar tus datos ↓">Learn how to manage and transfer your data ↓</span></b></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="data" id="your-data">
+        <div class="wrap">
+          <div class="heading">
+            <h2><span data-other="Tus datos son tuyos.">Your data is yours.</span></h2>
+            <p><span data-other="Guarda tu biblioteca en tu dispositivo, haz copias de seguridad y llévatela contigo cuando quieras.">Keep your library on your device, back it up and take it with you whenever you like.</span></p>
+          </div>
+          <div class="two local">
+            <div class="art"><svg aria-hidden="true" class="database" viewBox="0 0 480 300"><rect x="45" y="25" width="390" height="242" rx="14" fill="var(--base)" stroke="currentColor" stroke-width="4"/><path d="M17 261H463L445 277H35Z" fill="var(--base)" stroke="currentColor" stroke-width="4"/><rect x="89" y="52" width="302" height="185" rx="9" stroke="currentColor" stroke-width="3" fill="var(--wash)"/><path stroke="currentColor" stroke-width="2" d="M89 83H391"/><g fill="currentColor"><circle cx="105" cy="68" r="3"/><circle cx="116" cy="68" r="3"/><circle cx="127" cy="68" r="3"/></g><g stroke="var(--base)" stroke-width="3" fill="currentColor"><path d="M187 124v67a53 18 0 0 0 106 0v-67Z"/><ellipse cx="240" cy="124" rx="53" ry="18"/><path d="M187 146a53 18 0 0 0 106 0M187 168a53 18 0 0 0 106 0"/></g><circle cx="292" cy="188" r="25" fill="var(--ink)" stroke="var(--base)" stroke-width="4"/><path d="M281 188l7 7 15-15" fill="none" stroke="var(--base)" stroke-width="4"/></svg>
+            </div>
+            <div>
+              <h3><span data-other="¿Dónde se guardan tus series?">Where are your series stored?</span></h3>
+              <p><span data-other="SeriBookmark almacena toda tu biblioteca en una base de datos interna del navegador que utilizas, en tu propio dispositivo.">SeriBookmark stores your entire library in your browser’s built-in database, on your own device.</span></p>
+              <p><span data-other="No necesitas crear una cuenta ni almacenar tu biblioteca en servidores externos.">You don’t need to create an account or store your library on external servers.</span></p>
+              <div class="facts"><span><svg aria-hidden="true" class="icon user" viewBox="0 0 24 24"><path d="M3 3l18 18M6 15q-3 1-3 6m5-7h4M9 5a4 4 0 0 1 7 4M2 21h14"/></svg><span data-other="Sin cuentas de usuario">No user accounts</span></span><span><svg aria-hidden="true" class="icon cloud" viewBox="0 0 24 24"><path d="M2 2l20 20M6 8a6 6 0 0 0 0 11h12M9 5a7 7 0 0 1 11 6q4 2 1 6"/></svg><span data-other="Sin almacenamiento en la nube">No cloud storage</span></span><span><svg aria-hidden="true" class="icon db" viewBox="0 0 24 24"><path d="M3 6a9 4 0 1 0 18 0 9 4 0 1 0-18 0v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0"/></svg><span data-other="Almacenamiento local">Local storage</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="transfer" id="transfer">
+            <h3><span data-other="Tu biblioteca, de un dispositivo a otro">Your library, from one device to another</span></h3>
+            <p><span data-other="¿Utilizas SeriBookmark en tu teléfono Android y quieres continuar en tu ordenador Windows, Mac o Linux?">Do you use SeriBookmark on your Android phone and want to continue on your Windows PC, Mac or Linux computer?</span></p>
+            <p><span data-other="Exporta tu biblioteca a un archivo, transfiérelo al otro dispositivo e impórtalo desde el navegador que prefieras. El archivo incluye tus series, tu progreso, tus notas y toda la información de tus fichas.">Export your library to a file, transfer it to the other device and import it using your preferred browser. The file includes your series, your progress, your notes and all the details you’ve saved for each series.</span></p>
+          </div>
+          <div class="grid diagram">
+            <article>
+              <div class="pic"><svg aria-hidden="true" class="icon phone" viewBox="0 0 24 24"><path d="M6 4q0-2 2-2h8q2 0 2 2v16q0 2-2 2H8q-2 0-2-2ZM11 19h2"/></svg><b>Android</b>
+              </div>
+              <div>
+                <h3><span class="num">01.</span> <span data-other="Exporta">Export</span></h3>
+                <p><span data-other="Guarda una copia de tu biblioteca mediante «Exportar JSON».">Save a copy of your library using “Export JSON”.</span></p>
+              </div>
+            </article>
+            <article>
+              <div class="pic"><svg aria-hidden="true" class="icon file" viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5ZM14 2v6h6M10 11q-2 0-2 2v1l-1 1 1 1v1q0 2 2 2M15 11q2 0 2 2v1l1 1-1 1v1q0 2-2 2"/></svg><b>JSON</b>
+              </div>
+              <div>
+                <h3><span class="num">02.</span> <span data-other="Transfiere">Transfer</span></h3>
+                <p><span data-other="Lleva el archivo al otro dispositivo por el medio que prefieras.">Transfer the file to the other device using any method you prefer.</span></p>
+              </div>
+            </article>
+            <article>
+              <div class="pic"><svg aria-hidden="true" class="icon laptop" viewBox="0 0 24 24"><path d="M4 17V5h16v12M1 17h22l-2 3H3Z"/></svg><b><span data-other="Ordenador">Computer</span></b>
+              </div>
+              <div>
+                <h3><span class="num">03.</span> <span data-other="Importa">Import</span></h3>
+                <p><span data-other="Abre SeriBookmark y selecciona «Importar series» para incorporar las fichas que te faltan.">Open SeriBookmark and select “Import series” to add any series missing from your library.</span></p>
+              </div>
+            </article>
+          </div>
+          <div class="details">
+            <p><b><span data-other="Cada biblioteca es independiente.">Each library is independent.</span></b> <span data-other="Puedes trasladar tus datos entre dispositivos, navegadores y perfiles, pero los cambios posteriores no se sincronizan automáticamente.">You can transfer your data between devices, browsers and profiles, but subsequent changes won’t sync automatically.</span></p>
+            <p><span data-other="Si ya tienes series en el otro dispositivo,">If you already have series on the other device,</span> <b><span data-other="Importar series">Import series</span></b> <span data-other="conserva sus fichas y añade las que faltan.">keeps your existing entries and adds only the missing ones.</span> <b><span data-other="Restaurar desde JSON">Restore from JSON</span></b> <span data-other="sustituye toda la biblioteca por la copia.">replaces your entire library with the backup.</span></p>
+            <a class="link" href="../app/information.html#help-5.3" aria-haspopup="dialog"><b><span data-other="¿Qué diferencia hay entre importar y restaurar? →">What’s the difference between importing and restoring? →</span></b></a>
+          </div>
+          <aside><svg aria-hidden="true" class="icon shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6"/></svg>
+            <div>
+              <h3><span data-other="Protege tu biblioteca">Protect your library</span></h3>
+              <p><span data-other="Como tus datos se guardan localmente, es importante realizar copias de seguridad periódicas y conservarlas en un lugar seguro.">Since your data is stored locally, it’s important to make regular backups and keep them in a safe place.</span></p>
+              <p><span data-other="Si borras los datos del navegador, pierdes tu dispositivo o utilizas la navegación privada, podrías perder tu biblioteca.">You could lose your library if you clear your browser data, lose your device or use private browsing.</span></p>
+              <a class="link" href="../app/information.html#help-5" aria-haspopup="dialog"><b><span data-other="Cómo hacer y recuperar una copia de seguridad →">How to create and restore a backup →</span></b></a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="install" id="installation">
+        <div class="wrap">
+          <div class="heading">
+            <h2><span data-other="Úsala donde quieras.">Use it anywhere.</span></h2>
+            <p><span data-other="En tu móvil, en tu tableta o en tu ordenador. Directamente desde el navegador o instalada como una aplicación.">On your phone, tablet or computer. Directly in your browser or as an installed app.</span></p>
+          </div>
+          <div class="two">
+            <article>
+              <div class="window">
+                <div class="bar"><i></i><i></i><i></i><span>seribookmark.com/app/</span>
+                </div>
+                <img data-capture="library" loading="lazy" src="../images/en/library-light.png" width="1620" height="1026" alt="">
+              </div>
+              <h3><span data-other="Desde el navegador">In your browser</span></h3>
+              <p><span data-other="Abre SeriBookmark desde tu navegador y empieza a organizar tus series. No necesitas descargar ni instalar nada para utilizarla.">Open SeriBookmark in your browser and start organizing your series. There’s no need to download or install anything.</span></p>
+              <a class="link" href="../app/"><b><span data-other="Abrir SeriBookmark →">Open SeriBookmark →</span></b></a>
+            </article>
+            <article>
+              <div class="window">
+                <div class="bar"><i></i><i></i><i></i><span>SeriBookmark</span>
+                </div>
+                <img data-capture="library" data-fixed-theme="dark" loading="lazy" src="../images/en/library-dark.png" width="1620" height="1026" alt="">
+                <img class="appicon" src="../app/seribookmark.svg" width="37" height="37" alt="">
+              </div>
+              <h3><span data-other="Como aplicación">As an app</span></h3>
+              <p><span data-other="Instala SeriBookmark desde un navegador compatible y accede directamente desde su icono, como cualquier otra aplicación, sin tener que abrir una pestaña del navegador.">Install SeriBookmark using a supported browser and open it directly from its icon, just like any other app, without having to open a browser tab.</span></p>
+              <a class="link" href="../app/information.html#help-6.2" aria-haspopup="dialog"><b><span data-other="Cómo instalarla en Android →">How to install it on Android →</span></b></a>
+              <a class="link" href="../app/information.html#help-6.3" aria-haspopup="dialog"><b><span data-other="Cómo instalarla en el ordenador →">How to install it on your computer →</span></b></a>
+            </article>
+          </div>
+          <div class="faq">
+            <h3><span data-other="¿Se sincronizan mis dispositivos?">Do my devices sync?</span></h3>
+            <p><span data-other="Cada dispositivo, navegador y perfil dispone de su propia biblioteca. Como SeriBookmark guarda tus datos localmente y no utiliza un servidor para sincronizarlos, los cambios que realices en un dispositivo no aparecerán automáticamente en los demás.">Each device, browser and profile has its own library. Since SeriBookmark stores your data locally and doesn’t use a server to sync it, changes you make on one device won’t automatically appear on the others.</span></p>
+            <p><span data-other="Si avanzas un episodio en el móvil, actualiza también la ficha en el ordenador. Importar una copia conserva el progreso que ya habías anotado allí.">If you mark another episode as watched on your phone, update the entry on your computer too. Importing a backup keeps the progress you’ve already recorded there.</span></p>
+            <a class="link" href="#transfer"><b><span data-other="Cómo trasladar mi biblioteca ↑">How to transfer my library ↑</span></b></a>
+          </div>
+          <div class="faq">
+            <h3><span data-other="¿Necesito conexión a Internet?">Do I need an internet connection?</span></h3>
+            <p><span data-other="Necesitas conexión a Internet para abrir o volver a cargar SeriBookmark, incluso si la tienes instalada, y para consultar Wikipedia.">You need an internet connection to open or reload SeriBookmark, even if you’ve installed it, and to access Wikipedia.</span></p>
+            <p><span data-other="Tu biblioteca permanece guardada en el navegador. Perder la conexión no supone perder tus datos.">Your library remains stored in your browser. Losing your connection doesn’t mean losing your data.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing" id="start">
+        <div class="track" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="heading">
+            <h2><span data-other="¿Qué serie vas a añadir primero?">Which series will you add first?</span></h2>
+            <p><span data-other="Empieza a crear tu biblioteca personal y olvídate de tener que recordar por qué episodio ibas.">Start building your personal library so you don’t have to remember which episode you were on.</span></p>
+          </div>
+          <a class="cta" href="../app/"><span data-other="Abrir SeriBookmark">Open SeriBookmark</span> <svg aria-hidden="true" class="icon go" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          <p><span data-other="Sin registro. Sin publicidad. Sin suscripciones.">No sign-up required. No ads. No subscriptions.</span></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <a class="logo" href="#top"><img src="../app/seribookmark.svg" width="37" height="37" alt="">SeriBookmark</a>
+            <p><span data-other="Un proyecto personal de">A personal project by</span> <a rel="noreferrer" href="https://github.com/AMTBits"><b>AMTBits</b></a>.</p>
+          </div>
+          <div><b><span data-other="Información">Information</span></b>
+            <a href="../app/information.html#help" aria-haspopup="dialog"><span data-other="Ayuda">Help</span></a>
+            <a href="../app/information.html#about" aria-haspopup="dialog"><span data-other="Acerca de SeriBookmark">About SeriBookmark</span></a>
+            <a href="../app/information.html#privacy" aria-haspopup="dialog"><span data-other="Privacidad y datos">Privacy and data</span></a>
+          </div>
+          <div><b><span data-other="Proyecto">Project</span></b>
+            <a rel="noreferrer" href="https://github.com/AMTBits/SeriBookmark"><span data-other="Código fuente en GitHub ↗">Source code on GitHub ↗</span></a>
+            <a rel="noreferrer" href="https://github.com/AMTBits/SeriBookmark/issues"><span data-other="Comunicar una incidencia ↗">Report an issue ↗</span></a>
+            <a href="../app/information.html#licenses" aria-haspopup="dialog"><span data-other="Licencias y créditos">Licenses and credits</span></a>
+          </div>
+        </div>
+        <div class="end"><span>© 2026 AMTBits</span><span><span data-other="Versión 1.0.0">Version 1.0.0</span></span>
+          <a href="#top"><span data-other="Volver arriba ↑">Back to top ↑</span></a>
+        </div>
+      </div>
+    </footer>
+    <dialog class="app-dialog" id="info-dialog" aria-labelledby="info-heading">
+      <header class="info-header">
+        <button id="info-back" data-i18n-aria-label="backTopics" aria-label="Back to topics" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        </button>
+        <h2 id="info-heading"></h2>
+        <button id="info-close" data-i18n-aria-label="close" aria-label="Close" autofocus>
+          <span data-i18n="close">Close</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg>
+        </button>
+      </header>
+      <div class="info-body">
+        <nav id="help-topics" data-i18n-aria-label="helpTopics" aria-label="Topics">
+          <p></p>
+          <div></div>
+        </nav>
+        <div id="info-content"></div>
+      </div>
+    </dialog>
+    <template id="info-source">
+      <div lang="en"><div class="help-topic"><h3>Getting started</h3><details name="help-en-0" data-question="1.1">
+        <summary><span class="help-number">1.1</span><span>What can I do with SeriBookmark?</span></summary>
+        <div class="help-answer"><p>With SeriBookmark, you can build a personal library of TV series without creating an account. Keep track of what you want to watch, what you’re watching, and what you’ve finished.</p>
+<p>Each series has its own page.</p>
+<ul>
+<li>Record the last season or episode you watched so you know where to pick up next time.</li>
+<li>Keep track of where you can watch the series now and where you watched it before.</li>
+<li>Note when the series or its next season premieres.</li>
+<li>Write notes and save a link to the Wikipedia article.</li>
+</ul>
+<p>You decide what to record and when to update it. SeriBookmark doesn’t play episodes or automatically update premiere dates or streaming availability.</p>
+</div>
+      </details><details name="help-en-0" data-question="1.2">
+        <summary><span class="help-number">1.2</span><span>How do I add my first series?</span></summary>
+        <div class="help-answer"><p>If you’re on the overview page, select <strong>Open SeriBookmark</strong>. On the welcome screen, you can start with a new series or select <strong>Import series</strong> if you already have a JSON backup of your library.</p>
+<ol>
+<li>Select <strong>Add series</strong>.</li>
+<li>Enter the name of the series in <strong>Title (required)</strong>. A title is enough to save a basic entry.</li>
+<li>If it’s a miniseries, check <strong>Miniseries</strong> below the title. Under <strong>Last watched (optional)</strong>, you can enter the last episode you watched. For other series, you can also enter the season.</li>
+<li>Select <strong>Save series</strong>.</li>
+</ol>
+<p>If you add a service, select a platform. If you choose <strong>Other service</strong>, enter its name. If you specify a season or a range, fill in the corresponding season numbers.</p>
+<p>You can add more details later. Open the series in your library, select <strong>Edit series</strong>, and choose <strong>Save changes</strong> when you’re done.</p>
+</div>
+      </details><details name="help-en-0" data-question="1.3">
+        <summary><span class="help-number">1.3</span><span>Can I add two series with the same title?</span></summary>
+        <div class="help-answer"><p>Each series needs a unique title. If you try to save a title that’s already in your library, SeriBookmark lets you know. Select <strong>View existing series</strong> to check whether it’s the same show.</p>
+<p>If they’re different versions, add the country or premiere year to each title to tell them apart. For example, you could save <em>The Office (UK)</em> and <em>The Office (US)</em>.</p>
+<p>SeriBookmark ignores differences in capitalization and extra spaces when comparing titles.</p>
+</div>
+      </details></div><div class="help-topic"><h3>My library</h3><details name="help-en-1" data-question="2.1">
+        <summary><span class="help-number">2.1</span><span>How do I view, edit, or delete a series?</span></summary>
+        <div class="help-answer"><p>Select a series in your library to open its page and see the details you’ve saved.</p>
+<ul>
+<li>To make changes, select <strong>Edit series</strong>. When you’re done, choose <strong>Save changes</strong> or select <strong>Cancel</strong> to discard your edits.</li>
+<li>To delete a series, select <strong>Delete series</strong> at the bottom of the page. Check the title in the message, then select <strong>Delete</strong> to confirm.</li>
+</ul>
+<p>When adding or editing a series, if you try to leave with unsaved changes, you can choose <strong>Keep editing</strong> or <strong>Discard changes</strong>. <strong>Cancel</strong> discards your changes immediately. Your browser may warn you when you reload the page or close the tab, but this isn’t guaranteed. Drafts aren’t saved automatically.</p>
+<p>If you edit the same series in two tabs, SeriBookmark prevents you from overwriting changes saved in the other tab. You can open the updated series in a new tab to compare the details without losing your draft.</p>
+<p>If the series is no longer in your library, copy any changes you want to keep before leaving.</p>
+<p class="help-warning"><strong>Important.</strong> Deleting a series also removes your progress and notes. You can’t undo this in SeriBookmark.</p>
+</div>
+      </details><details name="help-en-1" data-question="2.2">
+        <summary><span class="help-number">2.2</span><span>How do I search for a series?</span></summary>
+        <div class="help-answer"><p>In the library search box, type part of a title, a word from your notes, or the name of a platform. The results update as you type.</p>
+<p>For example, if you can’t remember a title but wrote “time travel” in your notes, try searching for that phrase.</p>
+<p>Your active filters still apply while you search. Select <strong>Clear search</strong> to remove the search text and keep your filters.</p>
+</div>
+      </details><details name="help-en-1" data-question="2.3">
+        <summary><span class="help-number">2.3</span><span>How do filters work?</span></summary>
+        <div class="help-answer"><p>You can filter your series by watch status, production status, and the platforms where you can watch them. Select <strong>Miniseries only</strong> in <strong>Filters</strong> or in the left panel on your computer to show only entries you’ve marked as miniseries.</p>
+<ul>
+<li><strong>On your phone</strong>, tap <strong>Filters</strong> below the search box.</li>
+<li><strong>On your computer</strong>, select a watch status in the left panel to filter the list immediately. The number beside each status counts all series with that status in your library. To combine several options, select the button under <strong>Production</strong> or <strong>Where to watch</strong>.</li>
+</ul>
+<p>In the filters window, check the options you want. The button at the bottom shows how many series match. Select it to see the results.</p>
+<p>For example, choose <strong>Plan to watch</strong> and select both <strong>Netflix</strong> and <strong>Disney+</strong> to see series you plan to watch that are available on at least one of those platforms.</p>
+<p>The platform filter only includes services marked <strong>I can watch it</strong>. To include series marked <strong>I watched it</strong> as well, remove the platform filter and type the platform’s name in the library search box.</p>
+<p>Select the <strong>×</strong> next to a filter to remove it. <strong>Clear filters</strong> removes all filters and keeps your search text.</p>
+</div>
+      </details><details name="help-en-1" data-question="2.4">
+        <summary><span class="help-number">2.4</span><span>How do I get back to my search results?</span></summary>
+        <div class="help-answer"><p>When you open a series from a search or a filtered list, you’ll see two options at the top of the page.</p>
+<ul>
+<li><strong>Back to results</strong> restores your search and the filters you selected.</li>
+<li><strong>View full library</strong> clears your search and removes all filters.</li>
+</ul>
+<p>The results reflect any changes you’ve saved. For example, if you filtered by <strong>Plan to watch</strong> and changed a series to <strong>Watching</strong>, it will disappear from that list. It’s still in your library.</p>
+<p>If you change your search or filters, SeriBookmark remembers your latest selection when you reload your library or return to it using your browser’s Back and Forward buttons.</p>
+</div>
+      </details></div><div class="help-topic"><h3>Tracking your series</h3><details name="help-en-2" data-question="3.1">
+        <summary><span class="help-number">3.1</span><span>What’s the difference between watch status and production status?</span></summary>
+        <div class="help-answer"><p><strong>Watch status</strong> tracks your viewing progress. <strong>Production status</strong> tells you what’s happening with the series itself.</p>
+<p>For example, a series may have <strong>Ended</strong> while it’s still on your <strong>Plan to watch</strong> list. You can also be <strong>Caught up</strong> on a series that’s been <strong>Renewed</strong> while you wait for the next season.</p>
+<p>You set and update the two statuses separately. To leave either one blank, choose <strong>Not selected</strong>.</p>
+</div>
+      </details><details name="help-en-2" data-question="3.2">
+        <summary><span class="help-number">3.2</span><span>What do the watch statuses mean?</span></summary>
+        <div class="help-answer"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>When to choose it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Plan to watch</strong></td>
+<td>You want to watch the series but haven’t started yet.</td>
+</tr>
+<tr>
+<td><strong>Watching</strong></td>
+<td>You’ve started the series and still have episodes to watch.</td>
+</tr>
+<tr>
+<td><strong>Caught up</strong></td>
+<td>You’ve seen every episode available so far and expect more to come.</td>
+</tr>
+<tr>
+<td><strong>Finished</strong></td>
+<td>You’ve watched the series through to the end.</td>
+</tr>
+<tr>
+<td><strong>Dropped</strong></td>
+<td>You’ve decided to stop watching before reaching the end.</td>
+</tr>
+</tbody></table>
+</div>
+      </details><details name="help-en-2" data-question="3.3">
+        <summary><span class="help-number">3.3</span><span>What do the production statuses mean?</span></summary>
+        <div class="help-answer"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>When to choose it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Upcoming</strong></td>
+<td>The series hasn’t premiered yet.</td>
+</tr>
+<tr>
+<td><strong>Airing</strong></td>
+<td>New episodes are airing or being released.</td>
+</tr>
+<tr>
+<td><strong>Renewed</strong></td>
+<td>A new season has been confirmed.</td>
+</tr>
+<tr>
+<td><strong>On hiatus</strong></td>
+<td>Production or broadcasting is on an extended break.</td>
+</tr>
+<tr>
+<td><strong>Canceled</strong></td>
+<td>The series was cut short before its planned ending.</td>
+</tr>
+<tr>
+<td><strong>Ended</strong></td>
+<td>The series reached its planned ending.</td>
+</tr>
+<tr>
+<td><strong>Unconfirmed</strong></td>
+<td>It’s still unclear whether the series will continue.</td>
+</tr>
+</tbody></table>
+</div>
+      </details><details name="help-en-2" data-question="3.4">
+        <summary><span class="help-number">3.4</span><span>How do I record where I left off?</span></summary>
+        <div class="help-answer"><p>Open the series and select <strong>Edit series</strong>. Under <strong>Last watched (optional)</strong>, enter the season and the last episode you watched. Select <strong>Save changes</strong>.</p>
+<p>If you’ve just watched episode 8 of the second season, enter <strong>2</strong> in <strong>Season</strong> and <strong>8</strong> in <strong>Episode</strong>. Your library will show <strong>S02E08</strong>. The <strong>S</strong> stands for season and the <strong>E</strong> stands for episode.</p>
+<p>You can fill in just one field or leave both blank. Enter up to <strong>3 digits</strong> for the season (0–999) and <strong>5 digits</strong> for the episode (1–99999). Use season <strong>0</strong> for specials. For example, <strong>S00E03</strong> is the third special.</p>
+<p>Checking <strong>Miniseries</strong> clears and hides the season fields in your progress and services. Your episode and platforms stay the same. The library shows <strong>Miniseries · Episode 3</strong> or just <strong>Miniseries</strong> if you haven’t entered an episode. Use <strong>Notes</strong> for miniseries specials.</p>
+<p>If you uncheck the box, the season fields reappear blank. If you made a mistake while editing, select <strong>Cancel</strong> before saving to keep the original details.</p>
+</div>
+      </details><details name="help-en-2" data-question="3.5">
+        <summary><span class="help-number">3.5</span><span>What should I do when a new season premieres?</span></summary>
+        <div class="help-answer"><p>You can update both statuses without losing your place. Your progress stays the same until you change it.</p>
+<p>Suppose you’ve watched the first two seasons of <em>Paradise</em> and left off at <strong>S02E08</strong>.</p>
+<ol>
+<li>While you wait for season 3, you can set your watch status to <strong>Caught up</strong> and the production status to <strong>Renewed</strong>.</li>
+<li>When new episodes start coming out, you can switch to <strong>Watching</strong> and <strong>Airing</strong>. Your progress will still show <strong>S02E08</strong>.</li>
+<li>Once you’ve watched the first episode of season 3, enter <strong>3</strong> in <strong>Season</strong> and <strong>1</strong> in <strong>Episode</strong>. After you save, you’ll see <strong>S03E01</strong>.</li>
+</ol>
+</div>
+      </details><details name="help-en-2" data-question="3.6">
+        <summary><span class="help-number">3.6</span><span>How do I record an upcoming premiere date?</span></summary>
+        <div class="help-answer"><p>Select <strong>Edit series</strong> and choose the appropriate <strong>Production status</strong>.</p>
+<ul>
+<li>Choose <strong>Upcoming</strong> to see the <strong>Series premiere</strong> field.</li>
+<li>Choose <strong>Renewed</strong> to see the <strong>Next season premiere</strong> field.</li>
+</ul>
+<p>You can enter an exact date (February 12, 2027) or an estimate (Spring 2027). If you leave the field blank, the series page will show <strong>Date to be confirmed</strong>.</p>
+<p class="help-warning"><strong>Important.</strong> When you save a change to the production status, SeriBookmark keeps only the premiere information that applies to the new status. To keep a record of the previous date, copy it into <strong>Notes</strong> before changing the status.</p>
+<p>Some older entries have a separate field called <strong>Next season date from an older backup</strong>. This date stays the same when you change the production status.</p>
+<p>If you no longer need it, select <strong>Edit series</strong>, check <strong>Remove this date</strong>, and select <strong>Save changes</strong>. This keeps the current premiere information for the series or its next season.</p>
+</div>
+      </details></div><div class="help-topic"><h3>Services and additional information</h3><details name="help-en-3" data-question="4.1">
+        <summary><span class="help-number">4.1</span><span>How do I record where I can watch a series?</span></summary>
+        <div class="help-answer"><ol>
+<li>Open the series and select <strong>Edit series</strong>.</li>
+<li>Under <strong>Services</strong>, select <strong>Add service</strong>.</li>
+<li>Under <strong>Platform</strong>, choose the service you use. If it’s missing from the list, select <strong>Other service</strong> and enter its name.</li>
+<li>Under <strong>On this platform</strong>, choose <strong>I can watch it</strong>. If you know which seasons are available, specify them under <strong>Seasons</strong>. This field is hidden for miniseries.</li>
+<li>Select <strong>Add service</strong> for each additional platform where you can watch the series. When you’re done, select <strong>Save changes</strong>.</li>
+</ol>
+<p>To update a service, edit its details on the series page. To remove it, select <strong>Remove service</strong> and save your changes.</p>
+</div>
+      </details><details name="help-en-3" data-question="4.2">
+        <summary><span class="help-number">4.2</span><span>What’s the difference between “I can watch it” and “I watched it”?</span></summary>
+        <div class="help-answer"><ul>
+<li><strong>I can watch it</strong> indicates where the series is available to you now.</li>
+<li><strong>I watched it</strong> helps you remember where you watched the series, even if it’s no longer available there.</li>
+</ul>
+<p>For example, if you watched a series on Netflix and it’s now available only on Prime Video, choose <strong>I watched it</strong> for Netflix and <strong>I can watch it</strong> for Prime Video.</p>
+<p>The platform filter only uses <strong>I can watch it</strong>. In this example, the series will appear when you filter by Prime Video. You can also find it by clearing the filters and typing “Netflix” in the search box.</p>
+</div>
+      </details><details name="help-en-3" data-question="4.3">
+        <summary><span class="help-number">4.3</span><span>How do I keep track of seasons available on different platforms?</span></summary>
+        <div class="help-answer"><p>Add a service for each platform and choose the appropriate option under <strong>Seasons</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Not specified</strong></td>
+<td>You want to save the platform without listing the seasons.</td>
+</tr>
+<tr>
+<td><strong>One season</strong></td>
+<td>Only one season is available. Enter its number or use <strong>0</strong> for specials.</td>
+</tr>
+<tr>
+<td><strong>Season range</strong></td>
+<td>Enter the first and last season numbers in <strong>First season</strong> and <strong>Last season</strong>. Each field accepts up to 3 digits (0–999).</td>
+</tr>
+<tr>
+<td><strong>All seasons</strong></td>
+<td>You can watch the entire series on this platform.</td>
+</tr>
+</tbody></table>
+<p>Suppose seasons 1 through 3 are on Netflix and season 4 is on Disney+. For Netflix, choose <strong>Season range</strong> and enter <strong>1</strong> and <strong>3</strong>. For Disney+, choose <strong>One season</strong> and enter <strong>4</strong>.</p>
+<p>If a platform offers seasons 1 and 3 but skips season 2, add the same platform twice and enter one season for each entry.</p>
+</div>
+      </details><details name="help-en-3" data-question="4.4">
+        <summary><span class="help-number">4.4</span><span>How do I link a series to Wikipedia?</span></summary>
+        <div class="help-answer"><ol>
+<li>Select <strong>Edit series</strong> and go to <strong>Wikipedia</strong>.</li>
+<li>The <strong>Search by title</strong> field starts with the title of the series. You can edit the search text without changing the title in your library.</li>
+<li>Select <strong>Search Wikipedia</strong> and choose the article that matches your series, even if there’s only one result.</li>
+<li>Select <strong>Save changes</strong>. You can now select <strong>Open Wikipedia article</strong> on the series page to read it.</li>
+</ol>
+<p>SeriBookmark searches Wikipedia in the language you’re using in the app. If you’re using SeriBookmark in Spanish and can’t find the article, select <strong>Probar en inglés</strong> (<strong>Try in English</strong>). This option only appears in the Spanish interface.</p>
+<p>If you already have a link to a Wikipedia article, paste it into <strong>Article link (optional)</strong> and save your changes. The article can be in any language. To change or remove the link, replace it or clear the field and save again.</p>
+<p>Your saved link stays the same when you change the language in SeriBookmark. You need an internet connection to search Wikipedia and open articles.</p>
+<p>Searching Wikipedia is optional. To find out what information is sent when you search, see <strong>Privacy and data</strong>.</p>
+</div>
+      </details><details name="help-en-3" data-question="4.5">
+        <summary><span class="help-number">4.5</span><span>What can I use notes for?</span></summary>
+        <div class="help-answer"><p>Use <strong>Notes</strong> to remember who recommended a series, why you stopped watching, or which specials to watch first.</p>
+<p>Library searches include your notes. For example, if you write “Watch with family” in the notes for several series, you can find them all by searching for that phrase.</p>
+</div>
+      </details></div><div class="help-topic"><h3>Backups and data</h3><details name="help-en-4" data-question="5.1">
+        <summary><span class="help-number">5.1</span><span>Where are my series stored?</span></summary>
+        <div class="help-answer"><p>Your library is stored in the browser you use to open SeriBookmark. Each device, browser, and profile has its own library. For example, Firefox and Chrome keep separate libraries on the same computer.</p>
+<p>The website matters too. The Spanish and English overview pages and the app at <code>seribookmark.com</code> share the same library. The preview at <code>amtbits.github.io</code> has a separate library.</p>
+<p>SeriBookmark works without an account and doesn’t sync your series to the cloud. Clearing site data can erase your library. If you use private browsing, the browser may discard your data when you end the session.</p>
+<p>Some browsers may automatically delete website data if your device needs to free up space or if you haven’t visited those sites in a long time. To protect your library, back it up regularly.</p>
+<p>If your browser closes the connection to your library, a message will tell you whether an update or deletion was requested or the connection closed unexpectedly. Copy any unsaved changes before reloading the page. If the message says your library requires a newer version of SeriBookmark, open the updated app. Don’t clear your site data.</p>
+<p>If an operation fails after you switch screens within the app, you’ll see a message you can dismiss without leaving what you’re working on.</p>
+<p>For more information, see <strong>Privacy and data</strong>.</p>
+</div>
+      </details><details name="help-en-4" data-question="5.2">
+        <summary><span class="help-number">5.2</span><span>How do I back up my library?</span></summary>
+        <div class="help-answer"><ol>
+<li>In your library, select <strong>Export JSON</strong> under <strong>JSON backups</strong>. If the options are hidden, select <strong>JSON backups</strong> to expand the menu.</li>
+<li>Look for the file in your browser’s downloads or the folder you chose. Its name starts with <code>seribookmark-</code> and includes the local date and time on your device when you created the backup.</li>
+<li>Keep a copy somewhere you can access even if you lose your device.</li>
+</ol>
+<p>The <code>.json</code> file includes <strong>every series you’ve saved</strong>, even when a search or filter is active. It includes your progress and personal notes. Your theme, language, and start page preferences stay in the browser.</p>
+<p>Backups are not encrypted. Anyone with access to the file can read it. Keep it somewhere safe.</p>
+<p>Back up your library regularly and before switching devices, clearing site data, or restoring another backup.</p>
+</div>
+      </details><details name="help-en-4" data-question="5.3">
+        <summary><span class="help-number">5.3</span><span>What’s the difference between importing and restoring?</span></summary>
+        <div class="help-answer"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What happens to your library</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Import series</strong></td>
+<td>Adds missing titles and keeps your existing entries unchanged.</td>
+</tr>
+<tr>
+<td><strong>Import series</strong> with <strong>Fill in empty fields</strong></td>
+<td>Adds missing titles and uses information from the backup to fill in missing details for existing series.</td>
+</tr>
+<tr>
+<td><strong>Restore from JSON</strong></td>
+<td>Replaces your entire library with the contents of the backup.</td>
+</tr>
+</tbody></table>
+<p>Once you select a file, SeriBookmark checks it and shows how many series it contains. If the count looks wrong, select <strong>Cancel</strong>.</p>
+<p class="help-warning"><strong>Important.</strong> Before selecting <strong>Restore library</strong>, export your current library if you want to keep it. You’ll lose any series or changes missing from the backup. Restoring a backup with zero series will empty your library.</p>
+</div>
+      </details><details name="help-en-4" data-question="5.4">
+        <summary><span class="help-number">5.4</span><span>How does “Fill in empty fields” work?</span></summary>
+        <div class="help-answer"><p>When importing, SeriBookmark compares titles and ignores differences in capitalization and extra spaces. If it finds a match, it leaves your existing entry unchanged unless you select <strong>Fill in empty fields</strong>. This option is unchecked by default.</p>
+<p>If you select it, SeriBookmark keeps the information you’ve already entered and applies these rules.</p>
+<ul>
+<li><strong>Statuses, notes, and Wikipedia.</strong> SeriBookmark fills in each empty field if the backup contains the corresponding information.</li>
+<li><strong>Format.</strong> Your <strong>Miniseries</strong> setting stays the same. If checked, any new services are added without season details.</li>
+<li><strong>Progress.</strong> It imports progress only if both the season and episode fields are empty. If you’ve marked the entry as a miniseries and the backup specifies a season, it skips that progress.</li>
+<li><strong>Services.</strong> It treats <strong>I can watch it</strong> and <strong>I watched it</strong> separately. It adds services in a category only if you have no services in that category yet.</li>
+<li><strong>Premiere.</strong> It fills in a missing premiere date or description if it matches the series’ production status.</li>
+<li><strong>Next season date from an older backup.</strong> For a series already in your library, SeriBookmark keeps this date if present and never adds it from the backup. If you removed it, filling in empty fields won’t bring it back.</li>
+</ul>
+<p>When you import a series that isn’t in your library or restore a library, SeriBookmark keeps any older dates included in the backup.</p>
+<p>For example, suppose you’ve entered season 2 for <em>Paradise</em> and left the episode blank. The backup has <strong>S01E08</strong> and a Wikipedia link. SeriBookmark keeps season 2 and leaves the episode blank. If the Wikipedia link was missing, it adds it.</p>
+<p>When the import finishes, you’ll see how many series were added, how many were updated, and how many matches were left unchanged.</p>
+</div>
+      </details><details name="help-en-4" data-question="5.5">
+        <summary><span class="help-number">5.5</span><span>How do I move my library to another device or browser?</span></summary>
+        <div class="help-answer"><p>For example, to move your library from a computer to a phone, select <strong>Export JSON</strong> under <strong>JSON backups</strong> on your computer and transfer the file to your phone.</p>
+<p>Open the library in the browser you want to use on your phone.</p>
+<ul>
+<li>If you see the welcome screen, tap <strong>Import series</strong>.</li>
+<li>If you see <strong>JSON backups</strong>, choose <strong>Import series</strong> to add missing titles.</li>
+<li>If you want to replace the entire library on your phone, export it first as a precaution. Then choose <strong>Restore from JSON</strong> under <strong>JSON backups</strong>.</li>
+</ul>
+<p>Select the file from your computer, check the number of series, and confirm. Review your entries and progress on your phone. The two libraries will remain independent.</p>
+<p><strong>Importing won’t update progress you’ve already recorded.</strong> If your phone shows episode 3 and the backup shows episode 8, your phone will still show episode 3 even with <strong>Fill in empty fields</strong> selected. To update just that episode, edit the series on your phone.</p>
+</div>
+      </details><details name="help-en-4" data-question="5.6">
+        <summary><span class="help-number">5.6</span><span>What should I do if my series are missing?</span></summary>
+        <div class="help-answer"><ol>
+<li>If you see the overview page, select <strong>Open SeriBookmark</strong> to open your library.</li>
+<li>If you see <strong>View full library</strong>, select it to clear your search and remove all filters.</li>
+<li>If you see the welcome screen or your library is empty, check that you’re using the same website, device, browser, and profile you used to save your series.</li>
+<li>Go back to the original website or browser. If your series are there, export a backup and follow the steps in question 5.5.</li>
+<li>If you cleared site data or ended a private browsing session, look for a <code>.json</code> backup. To keep any entries you still have, choose <strong>Import series</strong>.</li>
+</ol>
+<p>If you see “The series you’re trying to open is no longer available,” search for the series again in your library. It may have been deleted, or the old link may have stopped working after you restored a backup.</p>
+<p>If the browser has deleted the data and you don’t have a backup, SeriBookmark can’t recover the missing series.</p>
+</div>
+      </details></div><div class="help-topic"><h3>Installation and settings</h3><details name="help-en-5" data-question="6.1">
+        <summary><span class="help-number">6.1</span><span>How do I change the theme or language in SeriBookmark?</span></summary>
+        <div class="help-answer"><p>Select the <strong>Preferences</strong> gear icon in the main header. If you have the Help, About SeriBookmark, or Privacy and data dialog open, close it first.</p>
+<p>Under <strong>Theme</strong>, the default is <strong>Automatic</strong>. SeriBookmark follows your system theme and switches when it changes. Choose <strong>Light</strong> or <strong>Dark</strong> to keep the same theme at all times.</p>
+<p>Under <strong>Language</strong>, choose how SeriBookmark displays the interface.</p>
+<ul>
+<li><strong>Automatic</strong> is the default. SeriBookmark uses the first language it supports in your browser’s list of preferred languages. If neither Spanish nor English is on the list, it uses English.</li>
+<li>Choose <strong>English</strong> or <strong>Español</strong> to use that language in SeriBookmark, even if your browser is in a different language.</li>
+</ul>
+<p>If you first visit <code>/es/</code> or <code>/en/</code> in automatic mode, the overview appears in the language of the link. If your browser prefers the other supported language, a message offers to switch to it. Following the link or dismissing the message keeps you in automatic mode. When you return, SeriBookmark uses your browser’s language settings.</p>
+<p>To keep using a specific language, select it in <strong>Preferences</strong>. Theme and language changes take effect immediately across the overview and library. Your browser remembers your choices if it allows the site to store data.</p>
+<p>Your titles, notes, premiere dates, and Wikipedia links stay exactly as you saved them.</p>
+</div>
+      </details><details name="help-en-5" data-question="6.2">
+        <summary><span class="help-number">6.2</span><span>How do I install SeriBookmark on Android?</span></summary>
+        <div class="help-answer"><p>Open your SeriBookmark <strong>Library</strong> in the browser you use to save your series. Menu options may vary depending on your browser version and language.</p>
+<p class="help-browser"><strong>Firefox</strong></p>
+<p>Tap the three-dot menu (⋮) next to the tabs button and expand <strong>More</strong> if it appears. Choose where you want the icon to appear.</p>
+<ul>
+<li><strong>On your Android home screen</strong>, select <strong>Add app to Home screen</strong> and confirm if Android asks you to. Some versions show <strong>Install</strong> instead.</li>
+<li><strong>On the Firefox home page</strong>, select <strong>Add to shortcuts</strong>. If you see <strong>Remove from shortcuts</strong>, you already have a shortcut in Firefox.</li>
+</ul>
+<p class="help-browser"><strong>Chrome</strong></p>
+<p>Open the three-dot menu (⋮), tap <strong>Install and create shortcut</strong>, and choose <strong>Install</strong>. Follow the instructions on your screen.</p>
+<p class="help-browser"><strong>Other browsers</strong></p>
+<p>Look in the menu for an option such as <strong>Install app</strong> or <strong>Add to Home screen</strong>. You can also keep using SeriBookmark in your browser without installing it.</p>
+</div>
+      </details><details name="help-en-5" data-question="6.3">
+        <summary><span class="help-number">6.3</span><span>How do I install SeriBookmark on my computer?</span></summary>
+        <div class="help-answer"><p>Open your SeriBookmark <strong>Library</strong> in the browser and profile you use to save your series. If you see an install icon in the address bar, select it and confirm the installation.</p>
+<p>You can also install SeriBookmark from your browser’s menu.</p>
+<ul>
+<li><strong>Google Chrome.</strong> Open the three-dot menu (⋮), select <strong>Cast, save, and share</strong>, then choose <strong>Install page as app</strong>.</li>
+<li><strong>Microsoft Edge.</strong> Open the three-dot menu (…), go to <strong>More tools</strong> → <strong>Apps</strong>, and select <strong>Install this site as an app</strong>.</li>
+</ul>
+<p>Follow your browser’s instructions. Once installed, SeriBookmark can open in its own window. If you prefer to use it in a browser tab, you can do so without installing it.</p>
+</div>
+      </details><details name="help-en-5" data-question="6.4">
+        <summary><span class="help-number">6.4</span><span>Do I need an internet connection?</span></summary>
+        <div class="help-answer"><p>Yes. <strong>You need an internet connection to open or reload SeriBookmark</strong>, even if you’ve installed it and open it from its icon. You also need a connection to search Wikipedia and read articles.</p>
+<p>Your browser stores your series locally. If SeriBookmark won’t open because you’ve lost your connection, try again once you’re back online. Losing your connection alone won’t erase your library.</p>
+</div>
+      </details><details name="help-en-5" data-question="6.5">
+        <summary><span class="help-number">6.5</span><span>How do I choose which page opens when I visit SeriBookmark?</span></summary>
+        <div class="help-answer"><p>Open <strong>Preferences</strong> and look for <strong>Start page</strong>. Your choice takes effect the next time you visit <code>seribookmark.com</code>.</p>
+<ul>
+<li><strong>Automatic</strong> shows the overview until you save your first series. Importing or restoring a backup containing series has the same effect. From then on, it opens your library even if you delete the last series. The page it would open now appears in parentheses.</li>
+<li><strong>Overview</strong> opens the page that explains how SeriBookmark works.</li>
+<li><strong>Library</strong> takes you straight to your series.</li>
+</ul>
+<p>To view the overview without changing this preference, select <strong>Overview</strong> at the bottom of the app.</p>
+<p>The installed app icon and links to <code>/app/</code> open the library directly. Links to <code>/es/</code> and <code>/en/</code> open the overview.</p>
+</div>
+      </details></div></div><div lang="es"><div class="help-topic"><h3>Primeros pasos</h3><details name="help-es-0" data-question="1.1">
+        <summary><span class="help-number">1.1</span><span>¿Qué puedo hacer con SeriBookmark?</span></summary>
+        <div class="help-answer"><p>Con SeriBookmark puedes crear tu propia biblioteca de series sin necesidad de abrir una cuenta. Guarda las que quieres ver, las que estás viendo y las que ya has terminado.</p>
+<p>Cada serie tiene su propia ficha.</p>
+<ul>
+<li>Anota la última temporada o el último episodio que has visto para saber por dónde retomar la serie.</li>
+<li>Indica dónde puedes verla ahora y dónde la viste antes.</li>
+<li>Apunta cuándo se estrena la serie o su próxima temporada.</li>
+<li>Escribe notas y guarda un enlace al artículo de Wikipedia.</li>
+</ul>
+<p>Tú decides qué información registrar y cuándo actualizarla. SeriBookmark no reproduce episodios ni actualiza automáticamente los estrenos o la disponibilidad en las plataformas.</p>
+</div>
+      </details><details name="help-es-0" data-question="1.2">
+        <summary><span class="help-number">1.2</span><span>¿Cómo añado mi primera serie?</span></summary>
+        <div class="help-answer"><p>Si estás en la presentación, pulsa <strong>Abrir SeriBookmark</strong>. En la bienvenida puedes empezar con una serie nueva o pulsar <strong>Importar series</strong> si ya tienes una copia JSON de tu biblioteca.</p>
+<ol>
+<li>Pulsa <strong>Añadir serie</strong>.</li>
+<li>Escribe el nombre de la serie en <strong>Título (obligatorio)</strong>. Con el título basta para guardar una ficha básica.</li>
+<li>Si es una miniserie, marca <strong>Miniserie</strong> debajo del título. En <strong>Hasta dónde has visto (opcional)</strong> puedes anotar el último episodio visto. Para las demás series también puedes indicar la temporada.</li>
+<li>Pulsa <strong>Guardar serie</strong>.</li>
+</ol>
+<p>Si añades un servicio, selecciona una plataforma. Si eliges <strong>Otro servicio</strong>, escribe su nombre. Si indicas una temporada o un rango, completa los números de temporada correspondientes.</p>
+<p>Puedes completar la ficha más adelante. Abre la serie desde la biblioteca, pulsa <strong>Editar ficha</strong> y, cuando termines, pulsa <strong>Guardar cambios</strong>.</p>
+</div>
+      </details><details name="help-es-0" data-question="1.3">
+        <summary><span class="help-number">1.3</span><span>¿Puedo añadir dos series con el mismo título?</span></summary>
+        <div class="help-answer"><p>Cada ficha necesita un título distinto. Si el título que escribes ya está en tu biblioteca, SeriBookmark te avisa al guardar. Pulsa <strong>Ver la ficha existente</strong> para comprobar si se trata de la misma serie.</p>
+<p>Si son dos versiones distintas, añade el país o el año de estreno al título para diferenciarlas. Por ejemplo, puedes guardar <em>The Office (Reino Unido)</em> y <em>The Office (Estados Unidos)</em>.</p>
+<p>Cambiar solo las mayúsculas o añadir espacios de más no distingue un título de otro.</p>
+</div>
+      </details></div><div class="help-topic"><h3>Mi biblioteca</h3><details name="help-es-1" data-question="2.1">
+        <summary><span class="help-number">2.1</span><span>¿Cómo consulto, modifico o elimino una serie?</span></summary>
+        <div class="help-answer"><p>Pulsa una serie en la biblioteca para abrir su ficha y consultar la información que has guardado.</p>
+<ul>
+<li>Para modificarla, pulsa <strong>Editar ficha</strong>. Cuando termines, pulsa <strong>Guardar cambios</strong> o <strong>Cancelar</strong> si prefieres descartar los cambios.</li>
+<li>Para eliminarla, pulsa <strong>Eliminar serie</strong> al final de la ficha. Comprueba el título que aparece en el aviso y pulsa <strong>Eliminar</strong> para confirmar.</li>
+</ul>
+<p>Al añadir o editar una serie, si intentas salir de la ficha con cambios sin guardar, puedes elegir <strong>Seguir editando</strong> o <strong>Descartar cambios</strong>. <strong>Cancelar</strong> descarta los cambios directamente. Si recargas la página o cierras la pestaña, el navegador puede avisarte, pero el aviso no está garantizado. Los borradores no se guardan automáticamente.</p>
+<p>Si modificas la misma ficha en dos pestañas, SeriBookmark evita que sobrescribas los cambios guardados desde la otra. Podrás abrir la ficha actualizada en una nueva pestaña para comparar los datos sin perder el borrador que estás editando.</p>
+<p>Si la ficha ya no existe, copia los cambios que quieras conservar antes de salir.</p>
+<p class="help-warning"><strong>Importante.</strong> Al eliminar una serie también se borran su progreso y sus notas. Esta acción no se puede deshacer desde la aplicación.</p>
+</div>
+      </details><details name="help-es-1" data-question="2.2">
+        <summary><span class="help-number">2.2</span><span>¿Cómo busco una serie?</span></summary>
+        <div class="help-answer"><p>Escribe en el buscador de la biblioteca parte del título, una palabra de tus notas o el nombre de una plataforma. Los resultados se actualizan mientras escribes.</p>
+<p>Por ejemplo, si no recuerdas el título de una serie, pero escribiste «viajes en el tiempo» en sus notas, puedes buscarla por esa frase.</p>
+<p>La búsqueda respeta los filtros activos. Pulsa <strong>Borrar búsqueda</strong> para quitar el texto y conservar los filtros.</p>
+</div>
+      </details><details name="help-es-1" data-question="2.3">
+        <summary><span class="help-number">2.3</span><span>¿Cómo funcionan los filtros?</span></summary>
+        <div class="help-answer"><p>Puedes filtrar las series por tu estado personal, el estado de producción y las plataformas donde puedes verlas. Marca <strong>Solo miniseries</strong> en <strong>Filtros</strong> o en el panel izquierdo del ordenador para limitar los resultados a las fichas que hayas marcado como miniserie.</p>
+<ul>
+<li><strong>En el móvil</strong>, pulsa <strong>Filtros</strong> debajo del buscador.</li>
+<li><strong>En el ordenador</strong>, elige un estado personal en el panel izquierdo para filtrar al instante. La cifra junto a cada estado indica cuántas series de toda tu biblioteca tienen ese estado. Para combinar varias opciones, pulsa el botón de <strong>Producción</strong> o el de <strong>Dónde la puedo ver</strong>.</li>
+</ul>
+<p>En la ventana de filtros, marca las opciones que te interesen. El botón inferior te indica cuántas series coinciden. Púlsalo para verlas.</p>
+<p>Por ejemplo, si marcas <strong>Pendiente</strong> y eliges <strong>Netflix</strong> y <strong>Disney+</strong>, verás las series pendientes que puedes ver en al menos una de esas dos plataformas.</p>
+<p>El filtro de plataformas solo tiene en cuenta los servicios que has marcado como <strong>La puedo ver</strong>. Si quieres encontrar también las series que marcaste como <strong>La vi</strong>, quita el filtro de plataforma y escribe su nombre en el buscador.</p>
+<p>Para quitar un filtro, pulsa la <strong>×</strong> junto a su nombre. <strong>Quitar filtros</strong> los elimina todos y conserva el texto de búsqueda.</p>
+</div>
+      </details><details name="help-es-1" data-question="2.4">
+        <summary><span class="help-number">2.4</span><span>¿Cómo vuelvo a mis resultados de búsqueda?</span></summary>
+        <div class="help-answer"><p>Si abriste una ficha desde una búsqueda o una lista filtrada, encontrarás dos opciones en la parte superior de la ficha.</p>
+<ul>
+<li><strong>Volver a los resultados</strong> recupera tu búsqueda y los filtros que habías elegido.</li>
+<li><strong>Ver toda la biblioteca</strong> borra la búsqueda y quita todos los filtros.</li>
+</ul>
+<p>Si has editado la ficha, los resultados reflejarán los cambios guardados. Por ejemplo, si filtraste por <strong>Pendiente</strong> y cambiaste una serie a <strong>Viendo</strong>, dejará de aparecer en esa lista. La serie sigue en tu biblioteca.</p>
+<p>Si cambias la búsqueda o los filtros, SeriBookmark conserva la selección más reciente al recargar la biblioteca o al volver a ella mediante los botones Atrás y Adelante del navegador.</p>
+</div>
+      </details></div><div class="help-topic"><h3>Seguimiento de series</h3><details name="help-es-2" data-question="3.1">
+        <summary><span class="help-number">3.1</span><span>¿Qué diferencia hay entre el estado personal y el estado de producción?</span></summary>
+        <div class="help-answer"><p>El <strong>estado personal</strong> indica por dónde vas tú. El <strong>estado de producción</strong> indica en qué situación se encuentra la serie.</p>
+<p>Por ejemplo, una serie puede estar <strong>Finalizada</strong> y seguir <strong>Pendiente</strong> en tu biblioteca porque aún no has empezado a verla. También puedes estar <strong>Al día</strong> con una serie <strong>Renovada</strong> mientras esperas la próxima temporada.</p>
+<p>Tú eliges y actualizas ambos estados por separado. Si prefieres dejar alguno en blanco, elige <strong>Sin seleccionar</strong>.</p>
+</div>
+      </details><details name="help-es-2" data-question="3.2">
+        <summary><span class="help-number">3.2</span><span>¿Qué significan los estados personales?</span></summary>
+        <div class="help-answer"><table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Cuándo elegirlo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Pendiente</strong></td>
+<td>Quieres ver la serie y aún no la has empezado.</td>
+</tr>
+<tr>
+<td><strong>Viendo</strong></td>
+<td>Has empezado la serie y te quedan episodios por ver.</td>
+</tr>
+<tr>
+<td><strong>Al día</strong></td>
+<td>Has visto todos los episodios disponibles hasta ahora y esperas que haya más.</td>
+</tr>
+<tr>
+<td><strong>Terminada</strong></td>
+<td>Has visto la serie hasta el final.</td>
+</tr>
+<tr>
+<td><strong>Abandonada</strong></td>
+<td>Has decidido dejar de verla antes de terminarla.</td>
+</tr>
+</tbody></table>
+</div>
+      </details><details name="help-es-2" data-question="3.3">
+        <summary><span class="help-number">3.3</span><span>¿Qué significan los estados de producción?</span></summary>
+        <div class="help-answer"><table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Cuándo elegirlo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Pendiente de estreno</strong></td>
+<td>La serie aún no se ha estrenado.</td>
+</tr>
+<tr>
+<td><strong>En emisión</strong></td>
+<td>Se están emitiendo o publicando nuevos episodios.</td>
+</tr>
+<tr>
+<td><strong>Renovada</strong></td>
+<td>Se ha confirmado una nueva temporada.</td>
+</tr>
+<tr>
+<td><strong>Hiatus</strong></td>
+<td>La producción o la emisión está en una pausa prolongada.</td>
+</tr>
+<tr>
+<td><strong>Cancelada</strong></td>
+<td>Se ha decidido interrumpir la serie antes de su final previsto.</td>
+</tr>
+<tr>
+<td><strong>Finalizada</strong></td>
+<td>La serie ha llegado a su final previsto.</td>
+</tr>
+<tr>
+<td><strong>Sin confirmar</strong></td>
+<td>Aún no se sabe si la serie continuará.</td>
+</tr>
+</tbody></table>
+</div>
+      </details><details name="help-es-2" data-question="3.4">
+        <summary><span class="help-number">3.4</span><span>¿Cómo registro hasta dónde he visto una serie?</span></summary>
+        <div class="help-answer"><p>Abre la ficha y pulsa <strong>Editar ficha</strong>. En <strong>Hasta dónde has visto (opcional)</strong>, anota la temporada y el último episodio que has visto. Pulsa <strong>Guardar cambios</strong>.</p>
+<p>Si acabas de ver el episodio 8 de la segunda temporada, escribe <strong>2</strong> en <strong>Temporada</strong> y <strong>8</strong> en <strong>Episodio</strong>. En la biblioteca verás <strong>S02E08</strong>. La <strong>S</strong> indica la temporada y la <strong>E</strong>, el episodio.</p>
+<p>Puedes rellenar solo uno de los dos campos o dejar ambos vacíos. La temporada admite hasta <strong>3 dígitos</strong> (0–999) y el episodio hasta <strong>5 dígitos</strong> (1–99999). Para los especiales, usa la temporada <strong>0</strong>. Por ejemplo, <strong>S00E03</strong> corresponde al tercer especial.</p>
+<p>Si marcas <strong>Miniserie</strong>, se vacían y ocultan las temporadas del progreso y de los servicios. Se conservan el episodio y las plataformas. En la biblioteca verás <strong>Miniserie · Episodio 3</strong> o solo <strong>Miniserie</strong> si no has anotado un episodio. Para los especiales de una miniserie, usa <strong>Notas</strong>.</p>
+<p>Si desmarcas la casilla, las temporadas vuelven a aparecer vacías. Si te has equivocado al editar una ficha, pulsa <strong>Cancelar</strong> antes de guardar para conservar los datos originales.</p>
+</div>
+      </details><details name="help-es-2" data-question="3.5">
+        <summary><span class="help-number">3.5</span><span>¿Qué hago cuando se estrena una nueva temporada?</span></summary>
+        <div class="help-answer"><p>Puedes actualizar los estados y conservar el último episodio que has visto. El progreso solo cambia cuando tú lo modificas.</p>
+<p>Imagina que has visto las dos primeras temporadas de <em>Paradise</em> y que te quedaste en <strong>S02E08</strong>.</p>
+<ol>
+<li>Mientras esperas la tercera temporada, puedes marcar <strong>Al día</strong> y <strong>Renovada</strong>.</li>
+<li>Cuando empiecen a publicarse los nuevos episodios, puedes cambiar los estados a <strong>Viendo</strong> y <strong>En emisión</strong>. Tu progreso seguirá en <strong>S02E08</strong>.</li>
+<li>Cuando veas el primer episodio de la tercera temporada, anota <strong>3</strong> en <strong>Temporada</strong> y <strong>1</strong> en <strong>Episodio</strong>. Al guardar, verás <strong>S03E01</strong>.</li>
+</ol>
+</div>
+      </details><details name="help-es-2" data-question="3.6">
+        <summary><span class="help-number">3.6</span><span>¿Cómo registro la fecha de un próximo estreno?</span></summary>
+        <div class="help-answer"><p>Pulsa <strong>Editar ficha</strong> y elige el <strong>Estado de producción</strong> que corresponda.</p>
+<ul>
+<li>Si eliges <strong>Pendiente de estreno</strong>, aparecerá el campo <strong>Estreno de la serie</strong>.</li>
+<li>Si eliges <strong>Renovada</strong>, aparecerá el campo <strong>Estreno de la próxima temporada</strong>.</li>
+</ul>
+<p>Puedes escribir una fecha exacta, como «12 de febrero de 2027», o una estimación, como «Primavera de 2027». Si dejas el campo vacío, la ficha mostrará <strong>Fecha por confirmar</strong>.</p>
+<p class="help-warning"><strong>Importante.</strong> Al guardar un cambio de estado de producción, solo se conserva el estreno que corresponde al nuevo estado. Si quieres recordar la fecha anterior, cópiala en <strong>Notas</strong> antes de cambiar de estado.</p>
+<p>Algunas fichas antiguas pueden mostrar una <strong>Fecha heredada de próxima temporada</strong>. Esta fecha se conserva por separado y no cambia al modificar el estado de producción.</p>
+<p>Si ya no la necesitas, pulsa <strong>Editar ficha</strong>, marca <strong>Quitar fecha heredada</strong> y pulsa <strong>Guardar cambios</strong>. El estreno actual de la serie o de la próxima temporada se conservará.</p>
+</div>
+      </details></div><div class="help-topic"><h3>Servicios e información adicional</h3><details name="help-es-3" data-question="4.1">
+        <summary><span class="help-number">4.1</span><span>¿Cómo indico dónde puedo ver una serie?</span></summary>
+        <div class="help-answer"><ol>
+<li>Abre la ficha de la serie y pulsa <strong>Editar ficha</strong>.</li>
+<li>En <strong>Servicios</strong>, pulsa <strong>Añadir servicio</strong>.</li>
+<li>En <strong>Plataforma</strong>, elige el servicio que utilizas. Si no aparece en la lista, selecciona <strong>Otro servicio</strong> y escribe su nombre.</li>
+<li>Elige <strong>La puedo ver</strong> en el campo <strong>En esta plataforma</strong>. Si sabes qué temporadas están disponibles, indícalas en <strong>Temporadas</strong>. En las miniseries este campo se oculta.</li>
+<li>Si puedes verla en más plataformas, pulsa <strong>Añadir servicio</strong> por cada una. Cuando termines, pulsa <strong>Guardar cambios</strong>.</li>
+</ol>
+<p>Para actualizar un servicio, modifica sus datos en la ficha. Si quieres eliminarlo, pulsa <strong>Quitar servicio</strong> y guarda los cambios.</p>
+</div>
+      </details><details name="help-es-3" data-question="4.2">
+        <summary><span class="help-number">4.2</span><span>¿Qué diferencia hay entre «La puedo ver» y «La vi»?</span></summary>
+        <div class="help-answer"><ul>
+<li><strong>La puedo ver</strong> indica dónde tienes disponible la serie ahora.</li>
+<li><strong>La vi</strong> te permite recordar dónde la viste, aunque ya no esté disponible allí.</li>
+</ul>
+<p>Por ejemplo, si viste una serie en Netflix y ahora solo está disponible en Prime Video, puedes registrar Netflix con <strong>La vi</strong> y Prime Video con <strong>La puedo ver</strong>.</p>
+<p>El filtro de plataformas solo tiene en cuenta <strong>La puedo ver</strong>. En este ejemplo, encontrarás la serie al filtrar por Prime Video. También podrás localizarla si quitas los filtros y escribes «Netflix» en el buscador.</p>
+</div>
+      </details><details name="help-es-3" data-question="4.3">
+        <summary><span class="help-number">4.3</span><span>¿Cómo registro temporadas disponibles en diferentes plataformas?</span></summary>
+        <div class="help-answer"><p>Añade un servicio por cada plataforma y elige la opción que corresponda en <strong>Temporadas</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Cuándo utilizarla</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Sin especificar</strong></td>
+<td>Quieres guardar la plataforma sin detallar las temporadas.</td>
+</tr>
+<tr>
+<td><strong>Una temporada</strong></td>
+<td>Solo está disponible una temporada. Escribe su número o usa <strong>0</strong> para los especiales.</td>
+</tr>
+<tr>
+<td><strong>Rango de temporadas</strong></td>
+<td>Indica la primera en <strong>Desde la temporada</strong> y la última en <strong>Hasta la temporada</strong>. Cada campo admite hasta 3 dígitos (0–999).</td>
+</tr>
+<tr>
+<td><strong>Todas las temporadas</strong></td>
+<td>Puedes ver la serie completa en esa plataforma.</td>
+</tr>
+</tbody></table>
+<p>Imagina que las temporadas 1 a 3 están en Netflix y la 4 en Disney+. Para Netflix, elige <strong>Rango de temporadas</strong> e indica del <strong>1</strong> al <strong>3</strong>. Para Disney+, elige <strong>Una temporada</strong> y escribe <strong>4</strong>.</p>
+<p>Si una plataforma ofrece las temporadas 1 y 3, pero falta la 2, añade esa misma plataforma dos veces y registra una temporada en cada entrada.</p>
+</div>
+      </details><details name="help-es-3" data-question="4.4">
+        <summary><span class="help-number">4.4</span><span>¿Cómo vinculo una serie con Wikipedia?</span></summary>
+        <div class="help-answer"><ol>
+<li>Pulsa <strong>Editar ficha</strong> y ve a <strong>Wikipedia</strong>.</li>
+<li>En <strong>Buscar por título</strong> aparecerá el título de la serie. Puedes cambiar el texto de búsqueda sin modificar el título de la ficha.</li>
+<li>Pulsa <strong>Buscar en Wikipedia</strong> y elige el artículo que corresponda a tu serie, aunque solo aparezca un resultado.</li>
+<li>Pulsa <strong>Guardar cambios</strong>. Desde la ficha podrás consultar el artículo con <strong>Abrir el artículo de Wikipedia</strong>.</li>
+</ol>
+<p>SeriBookmark busca en el idioma de la aplicación. Si utilizas SeriBookmark en español y no encuentras el artículo, pulsa <strong>Probar en inglés</strong>.</p>
+<p>Si ya tienes el enlace a un artículo de Wikipedia, pégalo en <strong>Enlace al artículo (opcional)</strong> y guarda los cambios. El artículo puede estar en cualquier idioma. Para cambiarlo o quitarlo, sustituye el enlace o borra el contenido del campo y vuelve a guardar.</p>
+<p>Cambiar el idioma de SeriBookmark conserva el artículo que elegiste. Necesitas conexión a Internet para buscar y abrir artículos.</p>
+<p>Las búsquedas en Wikipedia son opcionales. Para conocer qué información se envía al realizar una consulta, consulta <strong>Privacidad y datos</strong>.</p>
+</div>
+      </details><details name="help-es-3" data-question="4.5">
+        <summary><span class="help-number">4.5</span><span>¿Para qué sirven las notas?</span></summary>
+        <div class="help-answer"><p>En <strong>Notas</strong> puedes guardar detalles que quieras recordar, como quién te recomendó la serie, por qué dejaste de verla o en qué orden conviene ver los episodios especiales.</p>
+<p>El buscador de la biblioteca también consulta tus notas. Por ejemplo, si escribes «Ver en familia» en varias fichas, podrás encontrarlas juntas buscando esa frase.</p>
+</div>
+      </details></div><div class="help-topic"><h3>Copias de seguridad y datos</h3><details name="help-es-4" data-question="5.1">
+        <summary><span class="help-number">5.1</span><span>¿Dónde se guardan mis series?</span></summary>
+        <div class="help-answer"><p>Tu biblioteca se guarda en el navegador que utilizas para abrir SeriBookmark. Cada dispositivo, navegador y perfil tiene su propia biblioteca. Por ejemplo, Firefox y Chrome en el mismo ordenador guardan bibliotecas independientes.</p>
+<p>También importa el sitio web. La presentación en español, la presentación en inglés y la aplicación de <code>seribookmark.com</code> comparten la misma biblioteca. La versión de pruebas de <code>amtbits.github.io</code> guarda la suya por separado.</p>
+<p>SeriBookmark funciona sin cuenta y no sincroniza tus series en la nube. Si borras los datos del sitio, puedes perder tus fichas. Si utilizas la navegación privada, el navegador puede eliminarlas al cerrar la sesión.</p>
+<p>Algunos navegadores pueden eliminar automáticamente los datos de los sitios web si el dispositivo necesita liberar espacio o si pasa mucho tiempo sin que los visites. Para proteger tu biblioteca, haz copias de seguridad periódicamente.</p>
+<p>Si el navegador cierra el acceso a la biblioteca, el aviso te indicará si se ha solicitado una actualización, si se ha pedido eliminar los datos o si el cierre ha sido inesperado. Copia los cambios sin guardar antes de recargar la página. Si el aviso indica que la biblioteca requiere una versión más reciente de SeriBookmark, abre la aplicación actualizada. No borres los datos del sitio.</p>
+<p>Si una operación falla después de cambiar de pantalla dentro de la aplicación, verás un aviso que puedes cerrar sin abandonar lo que estés haciendo.</p>
+<p>Para más información, consulta <strong>Privacidad y datos</strong>.</p>
+</div>
+      </details><details name="help-es-4" data-question="5.2">
+        <summary><span class="help-number">5.2</span><span>¿Cómo hago una copia de seguridad?</span></summary>
+        <div class="help-answer"><ol>
+<li>En la biblioteca, pulsa <strong>Exportar JSON</strong> en <strong>Copias JSON</strong>. Si no ves las opciones, pulsa <strong>Copias JSON</strong> para desplegarlas.</li>
+<li>Busca el archivo en las descargas del navegador o en la carpeta que hayas elegido. Su nombre empieza por <code>seribookmark-</code> e incluye la fecha y la hora locales del dispositivo en el momento de crear la copia.</li>
+<li>Guarda una copia en un lugar al que puedas acceder aunque pierdas el dispositivo.</li>
+</ol>
+<p>El archivo <code>.json</code> contiene <strong>todas las fichas guardadas</strong>, incluso si tienes una búsqueda o filtros activos. Incluye tu progreso y tus notas personales. Las preferencias de tema, idioma y página de inicio se quedan en el navegador.</p>
+<p>La copia no está cifrada. Cualquier persona que tenga acceso al archivo podrá leerlo. Guárdalo en un lugar seguro.</p>
+<p>Haz una copia periódicamente y antes de cambiar de dispositivo, borrar los datos del sitio o restaurar otra copia.</p>
+</div>
+      </details><details name="help-es-4" data-question="5.3">
+        <summary><span class="help-number">5.3</span><span>¿Qué diferencia hay entre importar y restaurar?</span></summary>
+        <div class="help-answer"><table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Qué ocurre con tu biblioteca</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Importar series</strong></td>
+<td>Añade los títulos que te faltan y conserva las fichas que ya tienes.</td>
+</tr>
+<tr>
+<td><strong>Importar series</strong> con <strong>Completar campos vacíos</strong></td>
+<td>Además de añadir los títulos que faltan, aprovecha la información de la copia para completar las fichas existentes.</td>
+</tr>
+<tr>
+<td><strong>Restaurar desde JSON</strong></td>
+<td>Sustituye toda tu biblioteca por el contenido de la copia.</td>
+</tr>
+</tbody></table>
+<p>Al elegir el archivo, SeriBookmark lo comprueba y te indica cuántas series contiene. Si la cifra no es la que esperabas, pulsa <strong>Cancelar</strong>.</p>
+<p class="help-warning"><strong>Importante.</strong> Antes de pulsar <strong>Restaurar biblioteca</strong>, exporta tu biblioteca actual si quieres conservarla. Perderás las series y los cambios que no figuren en la copia. Si restauras una copia con cero series, tu biblioteca quedará vacía.</p>
+</div>
+      </details><details name="help-es-4" data-question="5.4">
+        <summary><span class="help-number">5.4</span><span>¿Cómo funciona «Completar campos vacíos»?</span></summary>
+        <div class="help-answer"><p>Al importar, SeriBookmark compara los títulos sin tener en cuenta las mayúsculas ni los espacios de más. Si encuentra una coincidencia, conserva tu ficha tal como está, salvo que marques <strong>Completar campos vacíos</strong>. La casilla aparece desmarcada al principio.</p>
+<p>Si la marcas, SeriBookmark conserva los datos que ya has rellenado y aplica estas reglas.</p>
+<ul>
+<li><strong>Estados, notas y Wikipedia.</strong> Completa cada campo que esté vacío si la copia contiene ese dato.</li>
+<li><strong>Formato.</strong> Conserva la casilla <strong>Miniserie</strong> de tu ficha. Si está marcada, los servicios añadidos se guardan sin temporadas.</li>
+<li><strong>Progreso.</strong> Solo incorpora el progreso de la copia si tanto la temporada como el episodio están vacíos. Si tu ficha es una miniserie y la copia indica una temporada, se omite ese progreso.</li>
+<li><strong>Servicios.</strong> Trata <strong>La puedo ver</strong> y <strong>La vi</strong> por separado. Solo añade los servicios de una categoría si aún no tienes ninguno en ella.</li>
+<li><strong>Estreno.</strong> Completa la fecha o el texto del estreno si el campo está vacío y corresponde al estado de producción de la ficha.</li>
+<li><strong>Fecha heredada.</strong> Si la ficha ya existe, conserva su fecha heredada y nunca incorpora la de la copia. Si la habías eliminado, no volverá a aparecer al completar campos vacíos.</li>
+</ul>
+<p>Al importar una serie que todavía no tienes o al restaurar una biblioteca, se conservan las fechas heredadas que contenga la copia.</p>
+<p>Por ejemplo, si en tu ficha de <em>Paradise</em> has anotado la temporada 2 y la copia contiene <strong>S01E08</strong> y un enlace de Wikipedia, SeriBookmark conserva la temporada 2 y deja el episodio vacío. Si te faltaba el enlace, lo añade.</p>
+<p>Al terminar, verás cuántas series se añadieron, cuántas fichas se completaron y cuántas coincidencias quedaron sin cambios.</p>
+</div>
+      </details><details name="help-es-4" data-question="5.5">
+        <summary><span class="help-number">5.5</span><span>¿Cómo traslado mi biblioteca a otro dispositivo o navegador?</span></summary>
+        <div class="help-answer"><p>Por ejemplo, para pasar tu biblioteca del ordenador al móvil, pulsa <strong>Exportar JSON</strong> en <strong>Copias JSON</strong> del ordenador y transfiere el archivo al móvil.</p>
+<p>Abre la biblioteca en el navegador que quieras utilizar en el móvil.</p>
+<ul>
+<li>Si ves la bienvenida, pulsa <strong>Importar series</strong>.</li>
+<li>Si ves <strong>Copias JSON</strong>, elige <strong>Importar series</strong> para añadir los títulos que faltan.</li>
+<li>Si prefieres sustituir toda la biblioteca del móvil, expórtala primero por seguridad. Después, en <strong>Copias JSON</strong>, elige <strong>Restaurar desde JSON</strong>.</li>
+</ul>
+<p>Selecciona el archivo del ordenador, comprueba el número de series y confirma. Revisa las fichas y el progreso en el móvil. Las dos bibliotecas seguirán siendo independientes.</p>
+<p><strong>Importar no actualiza el progreso que ya has anotado.</strong> Si en el móvil tienes el episodio 3 y en la copia figura el 8, el móvil conservará el 3 incluso con <strong>Completar campos vacíos</strong>. Si solo quieres cambiar ese dato, edita la ficha en el móvil.</p>
+</div>
+      </details><details name="help-es-4" data-question="5.6">
+        <summary><span class="help-number">5.6</span><span>¿Qué hago si mis series no aparecen?</span></summary>
+        <div class="help-answer"><ol>
+<li>Si ves la presentación, pulsa <strong>Abrir SeriBookmark</strong> para entrar en la biblioteca.</li>
+<li>Si ves <strong>Ver toda la biblioteca</strong>, pulsa esa opción para borrar la búsqueda y quitar los filtros.</li>
+<li>Si ves la bienvenida o la biblioteca está vacía, comprueba que utilizas el mismo sitio web, dispositivo, navegador y perfil con los que guardaste tus series.</li>
+<li>Vuelve al sitio o navegador anterior. Si allí aparecen tus series, exporta una copia y trasládala como se explica en la pregunta 5.5.</li>
+<li>Si borraste los datos del sitio o cerraste una sesión privada, busca una copia <code>.json</code>. Para conservar las fichas que aún tengas, elige <strong>Importar series</strong>.</li>
+</ol>
+<p>Si aparece el aviso «La ficha que intentas abrir ya no está disponible», vuelve a buscar la serie en tu biblioteca. Es posible que se haya eliminado o que el enlace anterior haya dejado de ser válido después de restaurar una copia de seguridad.</p>
+<p>Si el navegador ha eliminado los datos y no conservas ninguna copia, SeriBookmark no puede recuperar las fichas.</p>
+</div>
+      </details></div><div class="help-topic"><h3>Instalación y configuración</h3><details name="help-es-5" data-question="6.1">
+        <summary><span class="help-number">6.1</span><span>¿Cómo cambio el tema o el idioma de SeriBookmark?</span></summary>
+        <div class="help-answer"><p>Pulsa el engranaje de <strong>Preferencias</strong> en la cabecera principal. Si tienes abierta una ventana de Ayuda, Acerca de SeriBookmark o Privacidad y datos, ciérrala primero.</p>
+<p>En <strong>Tema</strong>, la opción inicial es <strong>Automático</strong>. SeriBookmark sigue el tema del sistema y cambia cuando lo hace este. Si prefieres mantener siempre el mismo tema, elige <strong>Claro</strong> u <strong>Oscuro</strong>.</p>
+<p>En <strong>Idioma</strong> puedes elegir cómo se muestran los textos de la aplicación.</p>
+<ul>
+<li><strong>Automático</strong> es la opción inicial. SeriBookmark recorre la lista de idiomas preferidos de tu navegador y utiliza el primero que admite. Si no encuentra ni español ni inglés, utiliza el inglés.</li>
+<li><strong>English</strong> o <strong>Español</strong> te permiten elegir el idioma de SeriBookmark aunque tu navegador esté en otro idioma.</li>
+</ul>
+<p>Si tu primera visita es a <code>/es/</code> o <code>/en/</code> en modo automático, verás la presentación en el idioma del enlace. Si el navegador indica otro idioma compatible, un aviso te permite cambiar a él. Tanto si sigues el enlace del aviso como si lo cierras, seguirás en modo automático. Al volver, se aplicará el idioma del navegador.</p>
+<p>Para mantener un idioma concreto, elígelo en <strong>Preferencias</strong>. El tema y el idioma cambian al instante y se comparten entre la presentación y la biblioteca. El navegador recuerda tus elecciones si permite guardar datos del sitio.</p>
+<p>Tus títulos, notas, fechas de estreno y enlaces de Wikipedia se conservan tal como los guardaste.</p>
+</div>
+      </details><details name="help-es-5" data-question="6.2">
+        <summary><span class="help-number">6.2</span><span>¿Cómo instalo SeriBookmark en Android?</span></summary>
+        <div class="help-answer"><p>Abre la <strong>Biblioteca</strong> de SeriBookmark en el navegador que utilizas para guardar tus series. Las opciones del menú pueden variar según la versión y el idioma del navegador.</p>
+<p class="help-browser"><strong>Firefox</strong></p>
+<p>Pulsa el menú de tres puntos (⋮) junto al botón de pestañas y despliega <strong>Más</strong> (<em>More</em>) si aparece. Elige dónde quieres que se muestre el icono.</p>
+<ul>
+<li><strong>En la pantalla de inicio de Android</strong>, elige <em>Add app to Home screen</em> (añadir la aplicación a la pantalla de inicio) y confirma si Android te lo pide. En algunas versiones verás <strong>Instalar</strong>.</li>
+<li><strong>En la página de inicio de Firefox</strong>, elige <em>Add to shortcuts</em> (añadir a los accesos directos). Si ves <em>Remove from shortcuts</em>, ya tienes el acceso en Firefox.</li>
+</ul>
+<p class="help-browser"><strong>Chrome</strong></p>
+<p>Abre el menú de tres puntos (⋮), pulsa <strong>Instalar y crear acceso directo</strong> y elige <strong>Instalar</strong>. Sigue las indicaciones que aparecen en pantalla.</p>
+<p class="help-browser"><strong>Otros navegadores</strong></p>
+<p>Busca en el menú una opción como <strong>Instalar aplicación</strong> o <strong>Añadir a la pantalla de inicio</strong>. También puedes seguir utilizando SeriBookmark desde el navegador sin instalarlo.</p>
+</div>
+      </details><details name="help-es-5" data-question="6.3">
+        <summary><span class="help-number">6.3</span><span>¿Cómo instalo SeriBookmark en mi ordenador?</span></summary>
+        <div class="help-answer"><p>Abre la <strong>Biblioteca</strong> de SeriBookmark en el navegador y el perfil donde guardas tus series. Si ves el icono de instalación en la barra de direcciones, pulsa sobre él y confirma la instalación.</p>
+<p>También puedes hacerlo desde el menú del navegador.</p>
+<ul>
+<li><strong>Google Chrome.</strong> Abre el menú de tres puntos (⋮), entra en <strong>Enviar, guardar y compartir</strong> y elige <strong>Instalar página como aplicación</strong>.</li>
+<li><strong>Microsoft Edge.</strong> Abre el menú de tres puntos (…), entra en <strong>Más herramientas</strong> → <strong>Aplicaciones</strong> y elige la opción para instalar el sitio como aplicación.</li>
+</ul>
+<p>Sigue las indicaciones del navegador. Una vez instalada, podrás abrir SeriBookmark en su propia ventana. Si prefieres usarla en una pestaña, puedes hacerlo sin instalarla.</p>
+</div>
+      </details><details name="help-es-5" data-question="6.4">
+        <summary><span class="help-number">6.4</span><span>¿Necesito conexión a Internet?</span></summary>
+        <div class="help-answer"><p>Sí. <strong>Necesitas conexión para abrir o volver a cargar SeriBookmark</strong>, incluso si la has instalado y la abres desde su icono. También necesitas conexión para buscar y consultar artículos de Wikipedia.</p>
+<p>Tus series se guardan en el navegador. Si SeriBookmark no se abre porque has perdido la conexión, vuelve a intentarlo cuando la recuperes. La pérdida de conexión por sí sola no borra tus fichas.</p>
+</div>
+      </details><details name="help-es-5" data-question="6.5">
+        <summary><span class="help-number">6.5</span><span>¿Cómo elijo qué página se abre al entrar en SeriBookmark?</span></summary>
+        <div class="help-answer"><p>Abre <strong>Preferencias</strong> y busca <strong>Página de inicio</strong>. Tu elección se aplicará la próxima vez que entres por <code>seribookmark.com</code>.</p>
+<ul>
+<li><strong>Automática</strong> muestra la presentación hasta que guardes tu primera serie. Importar o restaurar una copia con series tiene el mismo efecto. A partir de entonces, abre la biblioteca aunque elimines la última serie. Entre paréntesis verás qué página abriría ahora.</li>
+<li><strong>Presentación</strong> abre la página que explica cómo funciona SeriBookmark.</li>
+<li><strong>Biblioteca</strong> te lleva directamente a tus series.</li>
+</ul>
+<p>Para consultar la presentación sin cambiar esta preferencia, pulsa <strong>Presentación</strong> al pie de la aplicación.</p>
+<p>El icono de la aplicación instalada y los enlaces a <code>/app/</code> abren directamente la biblioteca. Los enlaces a <code>/es/</code> y <code>/en/</code> abren la presentación.</p>
+</div>
+      </details></div></div>
+      <section class="section-card" id="about">
+  <h2 data-i18n="about">About SeriBookmark</h2>
+  <div class="about" lang="en">
+    <p class="about-version">Version 1.0.0</p>
+    <p>SeriBookmark is a personal app for organizing your TV series library, remembering where to watch each series, and keeping track of your progress.</p>
+    <p>It grew out of an everyday need for a simple way to keep all that information in one place without relying on user accounts, subscriptions, or third-party tracking services.</p>
+
+    <h3>The project</h3>
+    <p>SeriBookmark is a personal project by AMTBits, developed with the help of OpenAI’s artificial intelligence tools, including ChatGPT and Codex.</p>
+    <p>AMTBits directs the project, defines the requirements, decides how the app works and looks, reviews the results, and carries out the final validation.</p>
+    <p>AI helps evaluate alternatives, design the software, generate and review code, run tests, and write documentation.</p>
+
+    <h3 data-licenses>Licenses and credits</h3>
+    <p>SeriBookmark’s own code, including styles and functional icons, is distributed under the <a href="../app/LICENSE">Mozilla Public License 2.0</a>. View the <a href="https://github.com/AMTBits/SeriBookmark/tree/v1.0.0" rel="noreferrer">source code for version 1.0.0 on GitHub</a>.</p>
+    <p>AMTBits shares the text and official screenshots on the home page, its public documentation, help content, and the text of About, Privacy and data, and the visual identity policy under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>.</p>
+    <p>The SeriBookmark name, logo and installation icons are governed by the <a href="../app/information.html#branding" data-branding>visual identity policy</a>. Their appearance in screenshots does not grant permission to use them as the identity of another product.</p>
+    <p>See the <a href="../app/THIRD_PARTY_NOTICES.txt">third-party notices and licenses</a> for Vite and Rolldown.</p>
+    <p>The interface and logo use Inter, a typeface by The Inter Project Authors, distributed under the <a href="../fonts/OFL.txt">SIL Open Font License 1.1</a>.</p>
+    <p>Wikipedia text in search results is written by Wikipedia contributors and generally available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>. Open the article using ↗ to view its page history, contributors and terms. Article excerpts are displayed as plain text and shortened to at most 220 characters. Some descriptions come from Wikidata (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noreferrer">CC0</a>).</p>
+    <p>Wikipedia® is a registered trademark of the Wikimedia Foundation, Inc. SeriBookmark is an independent project and is not affiliated with, sponsored by or endorsed by the Wikimedia Foundation.</p>
+  </div>
+  <div class="about" lang="es">
+    <p class="about-version">Versión 1.0.0</p>
+    <p>SeriBookmark es una aplicación personal para organizar tu biblioteca de series, recordar dónde puedes verlas y llevar un registro de tu progreso.</p>
+    <p>Nace de una necesidad cotidiana, la de mantener organizada toda esa información de forma sencilla, sin depender de cuentas de usuario, suscripciones ni servicios de seguimiento externos.</p>
+
+    <h3>El proyecto</h3>
+    <p>SeriBookmark es un proyecto personal de AMTBits, desarrollado con la colaboración de herramientas de inteligencia artificial de OpenAI, entre ellas ChatGPT y Codex.</p>
+    <p>La dirección del proyecto, la definición de los requisitos, las decisiones funcionales y de diseño, la revisión de los resultados y la validación final corresponden a AMTBits.</p>
+    <p>La inteligencia artificial participa en el análisis de alternativas, el diseño técnico, la generación y revisión de código, la realización de pruebas y la elaboración de documentación.</p>
+
+    <h3 data-licenses>Licencias y créditos</h3>
+    <p>El código propio de SeriBookmark, incluidos los estilos y los iconos funcionales, se distribuye bajo la <a href="../app/LICENSE">Mozilla Public License 2.0</a>. Consulta el <a href="https://github.com/AMTBits/SeriBookmark/tree/v1.0.0" rel="noreferrer">código fuente de la versión 1.0.0 en GitHub</a>.</p>
+    <p>Los textos y las capturas oficiales de la portada, la documentación pública, la ayuda y los textos de AMTBits en «Acerca de», «Privacidad y datos» y la política de identidad visual se comparten bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="noreferrer">CC BY-SA 4.0</a>.</p>
+    <p>El nombre SeriBookmark, el logotipo y los iconos de instalación se rigen por la <a href="../app/information.html#branding" data-branding>política de identidad visual</a>. Su aparición en las capturas no concede permiso para utilizarlos como identidad de otro producto.</p>
+    <p>Consulta los <a href="../app/THIRD_PARTY_NOTICES.txt">avisos y licencias de terceros</a> de Vite y Rolldown.</p>
+    <p>La interfaz y el logotipo utilizan la tipografía Inter, de The Inter Project Authors, distribuida bajo la <a href="../fonts/OFL.txt">licencia SIL Open Font License 1.1</a>.</p>
+    <p>Los textos de Wikipedia que aparecen en los resultados son obra de sus colaboradores y se ofrecen, en general, bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="noreferrer">CC BY-SA 4.0</a>. Abre el artículo con ↗ para consultar su historial de autores y sus condiciones. Los fragmentos se muestran sin formato y se recortan a un máximo de 220 caracteres. Algunas descripciones proceden de Wikidata (<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es" rel="noreferrer">CC0</a>).</p>
+    <p>Wikipedia® es una marca registrada de Wikimedia Foundation, Inc. SeriBookmark es un proyecto independiente y no está afiliado, patrocinado ni respaldado por dicha fundación.</p>
+  </div>
+</section>
+<section class="section-card" id="branding">
+  <h2 data-i18n="branding">Visual identity policy</h2>
+  <div class="about branding" lang="en"><p>AMTBits uses the SeriBookmark name, the bookmark with the play symbol and
+the installation icons to identify the official application. This policy
+covers the name, the design in public/app/seribookmark.svg and the installation
+icons in public/app/seribookmark-play-*.png, including when embedded in the app.</p>
+<p><strong>Permitted uses.</strong> You may identify and link to the project, write
+reviews or tutorials, show screenshots and reproduce installation icons when
+discussing SeriBookmark. You may retain the branding when running, testing or
+redistributing an unchanged official copy, provided you identify its origin
+and do not imply that AMTBits operates your distribution.</p>
+<p><strong>Independent versions.</strong> If you publish a variant as your own product,
+choose a different name and replace the logo and installation icons.
+You may state that your version is based on
+SeriBookmark and credit AMTBits. Keep all applicable license notices.
+Do not present your version as official or imply endorsement, affiliation
+or collaboration without authorization from AMTBits.</p>
+<p><strong>Scope.</strong> AMTBits reserves the rights it holds in these elements. The
+code and documentation licenses do not grant general permission to use them
+as the identity of another product. This policy adds no conditions to the
+project’s own code and functional icons under MPL 2.0 or to text and official
+home page screenshots under CC BY-SA 4.0. It preserves uses permitted by law,
+existing permissions and third-party licenses, including Inter’s.</p>
+<p>AMTBits shares the text of this policy under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. This license does not cover the name, logo or installation icons.</p></div><div class="about branding" lang="es"><p>AMTBits utiliza el nombre SeriBookmark, el marcapáginas con el símbolo de
+reproducción y los iconos de instalación para identificar la aplicación
+oficial. Esta política cubre el nombre, el diseño de public/app/seribookmark.svg
+y los iconos de instalación public/app/seribookmark-play-*.png, también
+cuando se incorporan a la aplicación.</p>
+<p><strong>Usos permitidos.</strong> Puedes identificar y enlazar el proyecto, escribir
+reseñas o tutoriales, mostrar capturas y reproducir los iconos de instalación
+para hablar de SeriBookmark. Puedes conservar la identidad al ejecutar, probar o
+redistribuir una copia oficial sin cambios, siempre que identifiques su
+procedencia y no sugieras que AMTBits gestiona tu distribución.</p>
+<p><strong>Versiones independientes.</strong> Si publicas una variante como producto
+propio, elige otro nombre y sustituye el logotipo y los iconos de
+instalación. Puedes indicar que se basa en SeriBookmark y reconocer
+la autoría de AMTBits. Conserva los avisos de licencia aplicables.
+No presentes tu versión como oficial ni atribuyas a AMTBits una aprobación,
+afiliación o colaboración que no haya autorizado.</p>
+<p><strong>Alcance.</strong> AMTBits se reserva los derechos que le correspondan sobre
+estos elementos. Las licencias del código y de la documentación no incluyen
+un permiso general para usarlos como identidad de otro producto. Esta
+política no impone condiciones adicionales al código y los iconos funcionales
+propios bajo MPL 2.0 ni a los textos y las capturas oficiales de la portada
+bajo CC BY-SA 4.0. Respeta los usos permitidos por ley, los permisos ya
+concedidos y las licencias de terceros, incluida la de Inter.</p>
+<p>El texto de esta política es de AMTBits y se comparte bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Esta licencia no cubre el nombre, el logotipo ni los iconos de instalación.</p></div>
+  <a href="#about" data-i18n="backAbout">Back to About</a>
+</section>
+
+<section class="section-card" id="privacy">
+  <h2 data-i18n="privacy">Privacy and data</h2>
+  <div class="privacy" lang="en">
+    <p>SeriBookmark lets you organize your TV series library without creating an account and keeps you in control of your information.</p>
+
+    <h3>Where your data is stored</h3>
+    <p>SeriBookmark stores your library locally in your browser using a technology called IndexedDB.</p>
+    <p>This includes series titles, your progress, watch and production statuses, streaming platforms, premiere dates, links, and any notes you enter.</p>
+    <p>Each device, browser, and profile stores data separately for each website. The preview and seribookmark.com have separate libraries. Switching languages on the same site keeps your library intact.</p>
+    <p>SeriBookmark does not automatically sync your library across devices.</p>
+    <p>Your browser stores your theme, language and start page preferences separately from your library. It also remembers whether you have visited SeriBookmark before to apply your language when you return, and whether you have used the library to decide which page to open in automatic mode.</p>
+
+    <h3>Access to your information</h3>
+    <p>SeriBookmark does not send your library to AMTBits or a central server for storage.</p>
+    <p>The app does not require an account or use advertising, usage analytics, or behavioral tracking.</p>
+    <p>Anyone with access to your device and the same browser profile may be able to view your library.</p>
+
+    <h3>Artificial intelligence</h3>
+    <p>AI tools, including ChatGPT and Codex, helped develop SeriBookmark.</p>
+    <p>These tools are used during development. When you use SeriBookmark, the app does not use AI services or send them information about your library, searches, or viewing habits.</p>
+
+    <h3>Backups</h3>
+    <p>You can export your library to a JSON file to keep a backup or transfer it to another device or browser.</p>
+    <p>The file contains all your saved entries, including your personal notes. Backups exclude your theme, language, and start page preferences.</p>
+    <p class="privacy-warning"><strong>Important.</strong> Backups are not encrypted. Anyone with access to the file can read its contents. Keep your backups in a safe place and bear this in mind before sharing them.</p>
+    <p>SeriBookmark imports and restores backups locally in your browser.</p>
+
+    <h3>Keeping and deleting your data</h3>
+    <p>You can delete an individual series by opening its entry in your library.</p>
+    <p>You can also remove your library and saved preferences by clearing the site data in your browser settings.</p>
+    <p>If you use private browsing, your browser may delete this information when the session ends.</p>
+    <p>Some browsers may automatically delete website data if your device needs to free up space or if you haven’t visited those sites in a long time. To protect your library, back it up regularly.</p>
+    <p class="privacy-warning"><strong>Important.</strong> If you lose the data stored in your browser and have no backup, AMTBits cannot recover your library.</p>
+    <p>Clearing your browser data does not delete backups you have saved separately.</p>
+
+    <h3>Hosting and external connections</h3>
+    <h4>GitHub Pages</h4>
+    <p>GitHub Pages hosts the current version of SeriBookmark. When you open the app, your browser requests the files it needs to run.</p>
+    <p>GitHub logs and stores your IP address for security purposes.</p>
+
+    <h4>Wikipedia</h4>
+    <p>Searches within your library run locally.</p>
+    <p>When you return to your library, your browser may restore your previous search and filters. Some browsers may keep them between sessions.</p>
+    <p>When you request a Wikipedia search, SeriBookmark sends your query to the corresponding language edition of Wikipedia. Wikipedia also receives your IP address, the name and version of SeriBookmark, and technical information from your browser. This may include the address of the website you’re searching from.</p>
+    <p>Opening an article takes you directly to Wikipedia, where its privacy policy applies.</p>
+    <p>You can use SeriBookmark without searching Wikipedia.</p>
+
+    <h4>GitHub and issue reports</h4>
+    <p>Your browser connects to GitHub when you visit the AMTBits profile, the project repository, or the issue tracker.</p>
+    <p>Issues you post in the repository are public. Avoid including personal information, screenshots showing private data, or backup files containing information you do not want to share.</p>
+
+    <h3>Third-party privacy policies</h3>
+    <p>Learn how the external services SeriBookmark uses handle your information.</p>
+    <ul>
+      <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub Privacy Statement</a></li>
+      <li><a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" rel="noreferrer">Wikimedia Foundation Privacy Policy</a></li>
+    </ul>
+    <p class="privacy-updated">Last updated on <time datetime="2026-12-28">December 28, 2026</time>.</p>
+  </div>
+  <div class="privacy" lang="es">
+    <p>SeriBookmark está diseñado para que puedas organizar tu biblioteca de series sin necesidad de crear una cuenta y manteniendo el control sobre tu información.</p>
+
+    <h3>Dónde se guardan tus datos</h3>
+    <p>Tu biblioteca se guarda localmente en el almacenamiento interno de tu navegador, mediante una tecnología denominada IndexedDB.</p>
+    <p>Esto incluye los títulos de tus series, tu progreso, los estados de seguimiento, las plataformas, las fechas de estreno, los enlaces y las notas que introduzcas.</p>
+    <p>Cada dispositivo, navegador y perfil guarda los datos de cada sitio web por separado. La versión de pruebas y seribookmark.com tienen bibliotecas independientes. Cambiar de idioma en el mismo sitio conserva tu biblioteca.</p>
+    <p>SeriBookmark no sincroniza automáticamente tu biblioteca entre dispositivos.</p>
+    <p>El navegador guarda tus preferencias de tema, idioma e inicio por separado de tu biblioteca. También recuerda si ya has visitado SeriBookmark para aplicar tu idioma al volver y si ya has usado la biblioteca para decidir qué pantalla abrir en modo automático.</p>
+
+    <h3>Acceso a tu información</h3>
+    <p>SeriBookmark no envía tu biblioteca a AMTBits ni a un servidor central para almacenarla.</p>
+    <p>La aplicación no requiere una cuenta de usuario ni incorpora sistemas de publicidad, analítica de uso o seguimiento del comportamiento.</p>
+    <p>Cualquier persona que tenga acceso a tu dispositivo y al mismo perfil del navegador podría consultar tu biblioteca.</p>
+
+    <h3>Inteligencia artificial</h3>
+    <p>SeriBookmark se ha desarrollado con la colaboración de herramientas de inteligencia artificial, entre ellas ChatGPT y Codex.</p>
+    <p>Estas herramientas participan en el proceso de desarrollo de la aplicación. SeriBookmark no utiliza servicios de inteligencia artificial durante su funcionamiento ni les envía información sobre tu biblioteca, tus búsquedas o tus hábitos de visualización.</p>
+
+    <h3>Copias de seguridad</h3>
+    <p>Puedes exportar tu biblioteca a un archivo JSON para conservar una copia de seguridad o trasladarla a otro dispositivo o navegador.</p>
+    <p>El archivo contiene todas las fichas guardadas, incluidas tus notas personales. Las preferencias de tema, idioma y página de inicio quedan fuera de las copias.</p>
+    <p class="privacy-warning"><strong>Importante.</strong> Las copias de seguridad no están cifradas. Cualquier persona que tenga acceso al archivo podrá consultar su contenido. Guárdalas en un lugar seguro y ten en cuenta esta circunstancia antes de compartirlas.</p>
+    <p>La importación y la restauración de copias se realizan localmente en tu navegador.</p>
+
+    <h3>Conservación y eliminación de datos</h3>
+    <p>Puedes eliminar individualmente cualquier serie desde su ficha.</p>
+    <p>También puedes eliminar la biblioteca y las preferencias almacenadas borrando los datos del sitio desde la configuración de tu navegador.</p>
+    <p>Si utilizas la navegación privada, el navegador puede eliminar la información al finalizar la sesión.</p>
+    <p>Algunos navegadores pueden eliminar automáticamente los datos de los sitios web si el dispositivo necesita liberar espacio o si pasa mucho tiempo sin que los visites. Para proteger tu biblioteca, haz copias de seguridad periódicamente.</p>
+    <p class="privacy-warning"><strong>Importante.</strong> Si pierdes los datos almacenados en el navegador y no dispones de una copia de seguridad, AMTBits no podrá recuperar tu biblioteca.</p>
+    <p>La eliminación de los datos del navegador no elimina las copias de seguridad que hayas guardado por separado.</p>
+
+    <h3>Alojamiento y conexiones externas</h3>
+    <h4>GitHub Pages</h4>
+    <p>La versión actual de SeriBookmark se aloja en GitHub Pages. Cuando abres la aplicación, tu navegador solicita los archivos necesarios para su funcionamiento.</p>
+    <p>GitHub registra y conserva la dirección IP de la conexión por motivos de seguridad.</p>
+
+    <h4>Wikipedia</h4>
+    <p>Las búsquedas dentro de tu biblioteca se realizan localmente.</p>
+    <p>Al volver a la biblioteca, el navegador puede recuperar la búsqueda y los filtros anteriores. Algunos navegadores pueden conservarlos entre sesiones.</p>
+    <p>Cuando solicitas una búsqueda en Wikipedia, SeriBookmark envía el texto de la consulta a la edición correspondiente de Wikipedia. Este servicio también recibe la dirección IP de tu conexión, el nombre y la versión de SeriBookmark, así como información técnica del navegador, que puede incluir la dirección del sitio web desde el que realizas la búsqueda.</p>
+    <p>Al abrir un artículo, visitas directamente Wikipedia, donde se aplica su política de privacidad.</p>
+    <p>Puedes utilizar SeriBookmark sin realizar búsquedas en Wikipedia.</p>
+
+    <h4>GitHub e incidencias</h4>
+    <p>Cuando visitas el perfil de AMTBits, el repositorio del proyecto o el apartado de incidencias, tu navegador se conecta a GitHub.</p>
+    <p>Las incidencias que publiques en el repositorio son visibles públicamente. Evita incluir información personal, capturas con datos privados o archivos de copia de seguridad que contengan información que no desees compartir.</p>
+
+    <h3>Políticas de privacidad de terceros</h3>
+    <p>Puedes consultar cómo gestionan tu información los servicios externos utilizados por SeriBookmark.</p>
+    <ul>
+      <li><a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">Política de privacidad de GitHub</a></li>
+      <li><a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/es" rel="noreferrer">Política de privacidad de Wikimedia</a></li>
+    </ul>
+    <p class="privacy-updated">Última actualización el <time datetime="2026-12-28">28 de diciembre de 2026</time>.</p>
+  </div>
+</section>
+
+    </template>
+  </body>
+</html>
